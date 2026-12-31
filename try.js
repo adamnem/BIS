@@ -18,7 +18,7 @@ function tok(src){
 const num=v=>{if(isE(v))return v;if(v==null)return 0;if(typeof v==="boolean")return v?1:0;if(typeof v==="number")return v;const n=v.trim()===""?NaN:Number(v);return isNaN(n)?E("#VALUE!"):n};
 const FN=new Set(["SUM","AVERAGE","MAX","MIN","COUNT","COUNTA","SUMIF","SUMPRODUCT","IF","PMT","XLOOKUP","VLOOKUP","IFERROR","IFNA","ROUND","ROUNDUP","ROUNDDOWN","ABS"].concat("SUMIFS AVERAGEIFS COUNTIFS AND OR NOT IFS XMATCH MATCH INDEX PV FV NPV TEXTJOIN CONCAT".split(" ")));
 function evalF(src,cells,off=0){
-  const T=tok(src);let p=0;const pk=v=>T[p]&&T[p].t==="o"&&T[p].v===v,eat=v=>{if(!pk(v))throw new XErr(v===")"?"paren":"syntax");p++};
+  const T=tok(src);let p=0;const pk=v=>T[p]&&T[p].t==="o"&&T[p].v===v,eat=v=>{if(!pk(v))throw new XErr(v===")"?(T[p]&&(T[p].t==="id"||T[p].t==="r")?"quote":pk(":")?"whole":"paren"):"syntax");p++};
   const cell=(c,r)=>{const v=cells[colL(c)+r];return v===undefined?null:v};
   const sc=v=>v&&v.g?(v.g.length===1&&v.g[0].length===1?v.g[0][0]:E("#VALUE!")):v;
   function cmp(){let a=cat();while(T[p]&&T[p].t==="o"&&/^(=|<|>|<=|>=|<>)$/.test(T[p].v)){const o=T[p++].v,b=sc(cat());a=sc(a);if(isE(a)||isE(b)){a=isE(a)?a:b;continue}
@@ -67,10 +67,10 @@ function evalF(src,cells,off=0){
     if(f==="ABS"){need(1,1);const x=num(sc(a[0]));return isE(x)?x:Math.abs(x)}}
   const v=cmp();if(p<T.length)throw new XErr(pk(")")?"paren":"syntax");const r=sc(v);return r===null?0:r}
 /* ---------- checking ---------- */
-const parseV=v=>typeof v==="string"&&/^\$[\d.]+$/.test(v)?+v.slice(1):typeof v==="string"&&/^[\d.]+%$/.test(v)?parseFloat(v)/100:typeof v==="string"&&/^-?\d+(\.\d+)?$/.test(v)?+v:v===""?null:v;
+const parseV=v=>typeof v==="string"&&/^\$[\d,.]+$/.test(v)?+v.slice(1).replace(/,/g,""):typeof v==="string"&&/^[\d.]+%$/.test(v)?parseFloat(v)/100:typeof v==="string"&&/^-?\d+(\.\d+)?$/.test(v)?+v:v===""?null:v;
 const cellsOf=q=>{const m={};q.grid.rows.forEach((r,i)=>r.forEach((v,j)=>m[q.grid.cols[j]+(i+1)]=parseV(v)));return m};
 const same=(a,b,ab)=>{if(isE(a)||isE(b))return isE(a)&&isE(b)&&a.e===b.e;if(typeof a==="number"&&typeof b==="number")return Math.abs((ab?Math.abs(a):a)-(ab?Math.abs(b):b))<.005;if(typeof a==="string"&&typeof b==="string")return a.trim().replace(/[.!]$/,"").toLowerCase()===b.toLowerCase();return a===b};
-const MSG={eq:"Every formula starts with an equals sign. Add one at the beginning.",empty:"Type the rest of your formula after the equals sign.",paren:"Check your parentheses. Every opening one needs a closing one.",end:"Your formula looks unfinished. Is something missing at the end?",syntax:"Excel couldn’t read that. Check your commas, parentheses, and symbols.",char:"Excel couldn’t read one of those characters. Check for a missing quotation mark.",};
+const MSG={eq:"Every formula starts with an equals sign. Add one at the beginning.",empty:"Type the rest of your formula after the equals sign.",paren:"Check your parentheses. Every opening one needs a closing one.",quote:"Something’s missing between two parts of your formula. Text needs quotation marks around it, and commas go between the pieces.",whole:"This practice sheet can’t read a whole column. Use a range with row numbers, such as C2:C5.",end:"Your formula looks unfinished. Is something missing at the end?",syntax:"Excel couldn’t read that. Check your commas, parentheses, and symbols.",char:"Excel couldn’t read one of those characters. Check for a missing quotation mark.",};
 function checkF(q,src){
   const m=cellsOf(q),row=+q.target.match(/\d+/)[0];let v;
   try{if(tok(src).some(t=>t.t==="r"&&colL(t.c)+t.r===q.target))return{ok:false,count:false,msg:`Your formula points at ${q.target}, the cell it’s in. Point at the cells with the data instead.`};v=evalF(src,m)}
@@ -84,7 +84,7 @@ function checkF(q,src){
     if(v&&v.e==="#NAME?")return no("Excel doesn’t recognize a word in your formula. Text needs quotation marks around it.");
     if(typeof want==="string"&&typeof v==="string")return no(want==="Not found"?`Your formula shows “${v}.” Use the message Not found.`:`Your formula shows “${v},” and that isn’t the right one here. ${q.hint}`);
     return no("Not quite. "+q.hint)}
-  for(const a of q.alts){const M={...m,...a};if(!same(evalF(src,M),evalF(q.ref,M),q.abs))return no(/[A-Z]\$?\d/i.test(src)?(q.altMsg||"That’s right for now, but part of it won’t update if the numbers change. Point at cells for every value on the sheet."):"That’s the right result, but it won’t update if the sheet changes. Point at the cells instead of typing the answer.")}
+  for(const a of q.alts){const M={...m,...a};if(!same(evalF(src,M),evalF(q.ref,M),q.abs))return no(/[A-Z]\$?\d/i.test(src)?(q.altMsg||(!/^=\s*[A-Z]+\(/i.test(src)&&!/["“”]|[^A-Z$\d.]\d/i.test(src)||/LOOKUP|INDEX|SUMIF/i.test(src)&&!tok(src).some(t=>t.t==="s")?"That gives the right answer today, but it could be wrong if the numbers change. "+q.hint:"")||"That’s right for now, but part of it won’t update if the numbers change. Point at cells for every value on the sheet."):"That’s the right result, but it won’t update if the sheet changes. Point at the cells instead of typing the answer.")}
   for(const r of q.copy||[])if(!same(show[col+r],evalF(q.ref,m,r-row)))return no(q.copyMsg);
   return{ok:true,count:true,show}}
 
@@ -110,7 +110,7 @@ const say=(b,ok,h)=>{b.innerHTML=h?`<div class="say ${ok===true?"yes":ok===false
 /* ---- SQL: a real SQLite database that runs in the page and starts fresh on every run ---- */
 let eng=null;
 const engine=()=>eng||=new Promise((ok,no)=>{const s=document.createElement("script");s.src="sql-asm.js";s.onload=()=>window.initSqlJs().then(ok,no);s.onerror=no;document.head.append(s)}).catch(e=>{eng=null;throw e});
-const seeds={};const seed=async n=>seeds[n]||=await fetch("data/"+n+".txt?v=178821b6").then(r=>{if(!r.ok)throw 0;return r.text()});
+const seeds={};const seed=async n=>seeds[n]||=await fetch("data/"+n+".txt?v=fde78dd6").then(r=>{if(!r.ok)throw 0;return r.text()});
 let tabN=0;const tab=r=>`<div class="scroll" tabindex="0" role="region" aria-label="Query results ${++tabN}"><table class="res"><tr>${r.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${r.values.slice(0,100).map(v=>`<tr>${v.map(x=>`<td class="${typeof x==="number"?"n":""}">${x===null?"<i>NULL</i>":esc(x)}</td>`).join("")}</tr>`).join("")}</table></div><p class="cap">${r.values.length} row${r.values.length===1?"":"s"}</p>`;
 const key=(r,ord)=>{if(!r)return"";const v=r.values.map(x=>JSON.stringify(x.map(y=>typeof y==="number"?Math.round(y*100)/100:y)));return(ord?v:v.sort()).join("|")};
 const sqlMsg=m=>/no such table: (.+)/.test(m)?`There’s no table called <code>${esc(RegExp.$1)}</code>. Check the spelling against the table list.`:/no such column: (.+)/.test(m)?`There’s no column called <code>${esc(RegExp.$1)}</code>. Check the spelling, and put single quotes around text.`:/syntax error/.test(m)?`${esc(m)}. Look just before that spot for a missing comma, quote, or keyword.`:/UNIQUE|PRIMARY/.test(m)?"That ID is already taken. A primary key can’t repeat, so choose a new number.":esc(m);

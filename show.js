@@ -5,7 +5,7 @@ const Show=(()=>{
   const q=x=>box.querySelector(x),esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
   const get=n=>cache[n]||=o.load(D[n].file).then(h=>{const d=document.createElement("div");d.innerHTML=h;return[...d.children].map(x=>x.outerHTML)}).catch(e=>{delete cache[n];throw e});
   function build(){
-    box=document.createElement("dialog");box.className="show";box.setAttribute("aria-label","Slides, full screen");
+    box=document.createElement("dialog");box.className="show";box.setAttribute("aria-label","Slides");
     box.innerHTML='<div class="deck stage" tabindex="-1"></div><div class="sbar"><div class="sg1"><button type="button" data-a="pd">Previous topic</button><button type="button" data-a="b">Back</button></div><div class="sg2"><select aria-label="Go to a topic"></select><span role="status"></span></div><div class="sg1"><button type="button" data-a="n">Next</button><button type="button" data-a="nd">Next topic</button><button type="button" data-a="x">Exit</button></div></div>';
     document.querySelector("#main").append(box);stage=q(".stage");bar=q(".sbar");
     const act={pd:()=>go(i-1,0),b:()=>step(-1),n:()=>step(1),nd:()=>go(i+1,0),x:close};
@@ -37,7 +37,7 @@ const Show=(()=>{
   const step=d=>{const k=s+d;if(k>=0&&k<S.length){if(!busy){s=k;draw()}}else go(i+d,d<0?-1:0)};
   async function open(decks,n,k,opt){D=decks;o=opt;if(!box)build();
     q("select").innerHTML=D.map((d,j)=>`<option value="${j}">${d.no} ${esc(d.t)}</option>`).join("");
-    try{await document.documentElement.requestFullscreen({navigationUI:"hide"})}catch(e){}
+    if(!opt.win)try{await document.documentElement.requestFullscreen({navigationUI:"hide"})}catch(e){}
     if(!box.open)box.showModal();document.documentElement.classList.add("showing");document.head.prepend(tint);stage.focus();peek(false);wake();await go(n,k)}
   const close=()=>box.close();
   function shut(){document.documentElement.classList.remove("showing");tint.remove();clearTimeout(idle);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});o.done(i,s)}

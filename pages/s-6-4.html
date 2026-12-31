@@ -1,0 +1,72 @@
+<section class=card><h3>Guiding question</h3><p>Who should be able to see what?</p></section><section><h2>What this topic covers</h2><p>Good security is mostly a few habits, done every time. This topic covers who should have access, and how to make the safe choice the easy one.</p></section><section class=card><h3>After this topic, you can</h3><p>Use roles to set access for a group of employees, and justify your choices</p></section><section><h2>The case: everybody wants the roster</h2>
+<p>The roster has names, job titles, phone numbers, and hire dates. Within a day of it going online, six people ask for access. Rafael asks for “full control.”</p>
+</section><section><h2>Who should see it?</h2>
+<p>Give people what their job needs, and no more. This is called <b>least privilege</b>. It isn’t about trust. If someone’s account is stolen, the thief can only reach what that person could.</p>
+<p>There are levels, too. Someone might be able to view the roster, but not change it, or see desk phones, but not hire dates.</p>
+<div class="try" data-t="sort" data-x="{&quot;ask&quot;: &quot;Each person wants access to something in the roster. Would you allow it?&quot;, &quot;opts&quot;: [&quot;Yes&quot;, &quot;No&quot;], &quot;items&quot;: [[&quot;Marcus wants to see everyone’s medical forms&quot;, 1, &quot;Being the boss doesn’t make it his business. HR should handle these.&quot;], [&quot;A temp wants the full roster to make name tags&quot;, 1, &quot;Give him first and last names, and nothing else.&quot;], [&quot;Helen, in accounting, wants bank details for payroll&quot;, 0, &quot;She needs them to pay people. Few others do.&quot;], [&quot;Rafael wants everyone’s home address, “for security”&quot;, 1, &quot;Being curious isn’t a business need.&quot;], [&quot;Priya, who runs operations, wants everyone’s desk number&quot;, 0, &quot;She needs it every day to do her job.&quot;]]}"><h3>Try it: who needs to see it?</h3><p>Each person wants access to something in the roster. Would you allow it?</p><p><b>Choices:</b> Yes, No</p><ul><li>Marcus wants to see everyone’s medical forms</li><li>A temp wants the full roster to make name tags</li><li>Helen, in accounting, wants bank details for payroll</li><li>Rafael wants everyone’s home address, “for security”</li><li>Priya, who runs operations, wants everyone’s desk number</li></ul></div>
+</section><section><h2>What if you have 500 employees?</h2>
+<p>You can’t decide one person at a time. Most organizations use <b>role-based access control</b>, or <b>RBAC</b>. You decide what each <i>role</i> needs, and then give each person a role:</p>
+<div class=scroll><table class=t>
+
+<tr>
+<th>Role</th>
+<th>Names and desk phones</th>
+<th>Hire dates</th>
+<th>Pay</th>
+<th>Who has it</th>
+</tr>
+
+
+<tr>
+<td><b>Everyone</b></td>
+<td>View</td>
+<td>No</td>
+<td>No</td>
+<td>All employees</td>
+</tr>
+<tr>
+<td><b>Manager</b></td>
+<td>View</td>
+<td>View, own team</td>
+<td>No</td>
+<td>Marcus</td>
+</tr>
+<tr>
+<td><b>HR</b></td>
+<td>Change</td>
+<td>Change</td>
+<td>View</td>
+<td>Toby</td>
+</tr>
+<tr>
+<td><b>Payroll</b></td>
+<td>View</td>
+<td>View</td>
+<td>Change</td>
+<td>Helen</td>
+</tr>
+
+</table></div>
+<p>You’ve seen this in HuskyCT. Students can turn in work and see their own grades. Instructors can see everyone’s grades and change them. Nobody set that up for you personally. You were added as a student, and the access came with it.</p>
+<p>RBAC makes changes easier. If Nadia moves to sales, you change her role, and her old access goes away. When someone new starts, you don’t have to guess what they need.</p>
+<p><b>Watch for this:</b> one-time exceptions. If Rafael gets extra access for a project and nobody removes it, his role doesn’t tell you what he can really see. Check the list when people change jobs or leave, because access tends to pile up.</p>
+</section><section><h2>How do you prove it’s you?</h2>
+<ul>
+<li><b>A password manager</b> makes a different long password for every site and remembers them for you.</li>
+<li><b>Multi-factor sign-in</b> asks for a second proof, like a code or a tap on your phone.</li>
+<li><b>A passkey</b> replaces the password. Your device proves it’s you, often with your face or fingerprint. A passkey only works on the real site, so there’s nothing to type into a fake one.</li>
+</ul>
+<div class="card now"><h3>Right now <span>December 2026</span></h3><p>Were you taught to use a capital letter, a number, and a symbol, and to change it every 90 days? <a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators">NIST’s current rules</a> for organizations drop both. They ask for at least 15 characters when a password is the only protection, and a change only if there’s a sign it was stolen.</p></div>
+</section><section><h2>What else is worth doing?</h2>
+<p>CISA, the U.S. cybersecurity agency, asks everyone to do four things:</p>
+<ol>
+<li><b>Watch for phishing,</b> and report it.</li>
+<li><b>Use strong passwords,</b> a different one for each account. A password manager can remember them.</li>
+<li><b>Turn on a second sign-in step.</b> This is multifactor authentication, or <b>MFA</b>.</li>
+<li><b>Update your software.</b> Turn on automatic updates.</li>
+</ol>
+<p>For a business, add a backup that isn’t connected to your computers all the time, and try restoring a file from it. These steps are boring, and they stop or soften a large share of attacks.</p>
+</section><section><h2>Why don’t people do it?</h2>
+<p>Usually because it’s a hassle. If the approved way takes ten steps, people will find another. The best protection is the one that’s already turned on.</p>
+<div class="card co"><h3>At a large company: UnitedHealth Group</h3><p>In February 2024, someone used a stolen password to sign in to a remote access page at Change Healthcare, a UnitedHealth company that handles insurance claims for about half of the people in the U.S. The page didn’t ask for a second step. Nine days later, the attackers locked its systems, and the disruption went on for months.</p><p><b>Think about it.</b> One sign-in page was missing one setting. How would you find a page like that in a company with thousands of them?</p><details class="see" data-l="One way to answer: "><summary>See one way to answer</summary><p>Start with a list of every page people can sign in to, including the ones that came with companies you bought. Then use a tool that checks each one for a second step, and keep checking, because new pages show up all the time. Give one person the job of closing the gaps. That’s Identify, Protect, and Govern from topic 6.5.</p></details><p class=cap>Source: <a href="https://techcrunch.com/2024/04/30/uhg-change-healthcare-ransomware-compromised-credentials-mfa/">TechCrunch</a> and <a href="https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf">UnitedHealth’s testimony to the Senate</a>. You’ll look at this one closely in the <a href="#m6-case">case application</a></p></div>
+</section><section><h2>Check your understanding</h2><ol><li>Your manager says you can have access to everything “just in case.” What would you say?</li><li>A new sales rep starts Monday. With RBAC, how do you set up their access?</li><li>Why is a passkey hard to phish?</li></ol><div class=card><h3>Answers</h3><ol><li>Ask for only what you need. If your account is stolen, less is exposed.</li><li>Give them the sales role. If they need something the role doesn’t include, ask whether every rep needs it before you make an exception.</li><li>It only works on the real site, and there’s no password to give away.</li></ol></div></section><section><h2>Go to the source</h2><ul><li><a href="https://www.cisa.gov/secure-our-world">CISA’s steps to stay safe online</a>. Four things everyone should do, and more for organizations.</li><li><a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators">NIST password and sign-in rules (SP 800-63B)</a>. What the government recommends for passwords, passkeys, and second steps.</li></ul></section>

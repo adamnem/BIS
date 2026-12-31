@@ -1,0 +1,31 @@
+CREATE TABLE Employees (EmployeeID INTEGER PRIMARY KEY, FirstName TEXT, LastName TEXT, JobTitle TEXT, Department TEXT, HireDate TEXT, EmailAddress TEXT, DeskPhone TEXT);
+INSERT INTO Employees VALUES
+(1, 'Marcus', 'Bell', 'Sales Director', 'Management', '1994-03-14', 'mbell@nutmegprovisions.example', '860-555-0101'),
+(2, 'Rafael', 'Santos', 'Senior Sales Representative', 'Sales', '1998-09-01', 'rsantos@nutmegprovisions.example', '860-555-0102'),
+(3, 'Owen', 'Fletcher', 'Sales Representative', 'Sales', '2003-05-19', 'ofletcher@nutmegprovisions.example', '860-555-0103'),
+(4, 'Priya', 'Nair', 'Operations Manager', 'Operations', '2001-11-05', 'pnair@nutmegprovisions.example', '860-555-0104'),
+(5, 'Walt', 'Brennan', 'Sales Representative', 'Sales', '1996-02-12', 'wbrennan@nutmegprovisions.example', '860-555-0105'),
+(6, 'Lucia', 'Moreno', 'Sales Representative', 'Sales', '1997-07-21', 'lmoreno@nutmegprovisions.example', '860-555-0106'),
+(7, 'Helen', 'Park', 'Senior Accountant', 'Accounting', '2002-01-14', 'hpark@nutmegprovisions.example', '860-555-0107'),
+(8, 'Ben', 'Carter', 'Accountant', 'Accounting', '2000-04-03', 'bcarter@nutmegprovisions.example', '860-555-0108'),
+(9, 'Grant', 'Ellis', 'Accountant', 'Accounting', '2001-08-27', 'gellis@nutmegprovisions.example', '860-555-0109'),
+(10, 'Nadia', 'Haddad', 'Customer Service Representative', 'Customer Service', '2004-10-11', 'nhaddad@nutmegprovisions.example', '860-555-0110');
+CREATE TABLE Sales (SaleID TEXT PRIMARY KEY, FKEmployeeID INTEGER, ProductLine TEXT, CampaignName TEXT, QuotaAmount NUMERIC, SalesTotalAmount NUMERIC);
+INSERT INTO Sales (SaleID, FKEmployeeID, ProductLine, CampaignName, QuotaAmount, SalesTotalAmount)
+VALUES
+('NP1', 2, 'Kettle Chips', 'Fall Snack Blitz', 7000, 9800),
+('NP2', 2, 'Granola Bars', 'Fall Snack Blitz', 5000, 6400),
+('NP3', 2, 'Trail Mix', 'Fall Snack Blitz', 3000, 3900),
+('NP4', 2, 'Maple Popcorn', 'Fall Snack Blitz', 2500, 3100),
+('NP5', 3, 'Kettle Chips', 'Fall Snack Blitz', 7000, 7200),
+('NP6', 3, 'Granola Bars', 'Fall Snack Blitz', 5000, 5000),
+('NP7', 3, 'Trail Mix', 'Fall Snack Blitz', 3000, 3300),
+('NP8', 3, 'Maple Popcorn', 'Fall Snack Blitz', 2500, 2300),
+('NP9', 5, 'Kettle Chips', 'Fall Snack Blitz', 7000, 7000),
+('NP10', 5, 'Granola Bars', 'Fall Snack Blitz', 5000, 4800),
+('NP11', 5, 'Trail Mix', 'Fall Snack Blitz', 3000, 2900),
+('NP12', 5, 'Maple Popcorn', 'Fall Snack Blitz', 2500, 2400),
+('NP13', 6, 'Kettle Chips', 'Fall Snack Blitz', 7000, 7600),
+('NP14', 6, 'Granola Bars', 'Fall Snack Blitz', 5000, 5200),
+('NP15', 6, 'Trail Mix', 'Fall Snack Blitz', 3000, 3500),
+('NP16', 6, 'Maple Popcorn', 'Fall Snack Blitz', 2500, 2600);

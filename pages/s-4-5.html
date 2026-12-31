@@ -1,0 +1,68 @@
+<section class=card><h3>Guiding question</h3><p>Can you trust this data?</p></section><section><h2>What this topic covers</h2><p>A database can be set up perfectly and still be full of wrong answers. This topic is about spotting bad data and keeping it out.</p></section><section class=card><h3>After this topic, you can</h3><p>Find problems in a data set and recommend how to prevent them</p></section><section><h2>The case: the holiday card list</h2>
+<p>Priya prints labels for the customer holiday cards. Harper Gym gets two. Valley Travel gets none. One customer’s last order was apparently in the year 2072.</p>
+</section><section><h2>What does bad data look like?</h2>
+<p>Data professionals use six questions, called the <b>dimensions of data quality</b>. The British government’s version is one of the clearest:</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+
+<tr>
+<th>Dimension</th>
+<th>Ask</th>
+<th>What it looks like when it fails</th>
+</tr>
+
+
+<tr>
+<td><b>Completeness</b></td>
+<td>Is anything missing?</td>
+<td>There’s no phone number.</td>
+</tr>
+<tr>
+<td><b>Uniqueness</b></td>
+<td>Is anything in there twice?</td>
+<td>One company has two rows, with slightly different names.</td>
+</tr>
+<tr>
+<td><b>Consistency</b></td>
+<td>Do the pieces agree?</td>
+<td>One row says Willimantic, and another says willimantic.</td>
+</tr>
+<tr>
+<td><b>Timeliness</b></td>
+<td>Is it up to date?</td>
+<td>The address was right until they moved.</td>
+</tr>
+<tr>
+<td><b>Validity</b></td>
+<td>Is it in the right form?</td>
+<td>The phone number is three digits short.</td>
+</tr>
+<tr>
+<td><b>Accuracy</b></td>
+<td>Does it match real life?</td>
+<td>The number is in the right form, and it belongs to someone else.</td>
+</tr>
+
+</table></div>
+<p>Accuracy is the hardest to check, because bad data can look perfect. You have to compare it with the real world.</p>
+<div class="try" data-t="sql" data-x="{&quot;ask&quot;: &quot;The `Contacts` table is a mess. Start by finding the company with no phone number.&quot;, &quot;start&quot;: &quot;SELECT *\nFROM Contacts;&quot;, &quot;want&quot;: &quot;SELECT *\nFROM Contacts\nWHERE Phone IS NULL;&quot;, &quot;db&quot;: &quot;orders&quot;, &quot;why&quot;: &quot;`NULL` means nothing was entered. You check for it with `IS NULL`, not with an equals sign.&quot;, &quot;next&quot;: &quot;Look through the rows first. How many problems can you spot? Then add a `WHERE` line.&quot;, &quot;hint&quot;: &quot;Try `WHERE Phone IS NULL`.&quot;}"><h3>Try it: find what’s missing</h3><p>The <code>Contacts</code> table is a mess. Start by finding the company with no phone number.</p><pre>SELECT *
+FROM Contacts;</pre></div>
+<div class="try" data-t="sql" data-x="{&quot;ask&quot;: &quot;Two contacts are probably the same company. This query counts how many contacts share each phone number. Add a line at the end so it only shows numbers used more than once.&quot;, &quot;start&quot;: &quot;SELECT Phone, COUNT(*) AS Contacts\nFROM Contacts\nGROUP BY Phone;&quot;, &quot;want&quot;: &quot;SELECT Phone, COUNT(*) AS Contacts\nFROM Contacts\nGROUP BY Phone\nHAVING COUNT(*) &gt; 1;&quot;, &quot;db&quot;: &quot;orders&quot;, &quot;why&quot;: &quot;`HAVING` works like `WHERE`, but on groups. The names didn’t match, but the phone number did.&quot;, &quot;next&quot;: &quot;Now add `HAVING COUNT(*) &gt; 1` before the semicolon.&quot;, &quot;hint&quot;: &quot;Add `HAVING COUNT(*) &gt; 1` after the `GROUP BY` line.&quot;}"><h3>Try it: find the duplicate</h3><p>Two contacts are probably the same company. This query counts how many contacts share each phone number. Add a line at the end so it only shows numbers used more than once.</p><pre>SELECT Phone, COUNT(*) AS Contacts
+FROM Contacts
+GROUP BY Phone;</pre></div>
+</section><section><h2>What does it cost?</h2>
+<p>A second holiday card costs a stamp. A wrong address on a rush order costs a customer. A duplicate in a sales report can cost someone a bonus. Bad data also teaches people to stop trusting the system, and then they go back to their own spreadsheets.</p>
+</section><section><h2>How do you keep it out?</h2>
+<p>It’s much easier to stop a mistake at the door than to find it later:</p>
+<ul>
+<li>Make important fields required.</li>
+<li>Use the right type, so a date has to be a date.</li>
+<li>Offer a list to choose from, so nobody has to type “Willimantic.”</li>
+<li>Give each set of data an <b>owner</b>, one person who decides what’s right and gets it fixed.</li>
+</ul>
+<p>Be careful with required fields. If people have to enter a phone number they don’t have, they’ll make one up.</p>
+</section><section><h2>Check your understanding</h2><ol><li>Why would <code>WHERE City = 'Willimantic'</code> miss Valley Travel in the contacts table?</li><li>Everyone in the office can edit the customer list, and nobody is in charge of it. What would you change?</li></ol><div class=card><h3>Answers</h3><ol><li>Its city was typed as willimantic, in lowercase. In this database, that isn’t the same text.</li><li>Name an owner, and limit who can change it.</li></ol></div></section><section><h2>Go to the source</h2><ul><li><a href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework">UK Government Data Quality Framework</a>. Six ways to measure whether data is good enough, with examples.</li><li><a href="https://canadianbusiness.com/ideas/the-last-days-of-target-canada/">The last days of Target Canada, 2016</a>. How the data problems happened, from interviews with about 30 former employees, in Canadian Business.</li></ul></section>

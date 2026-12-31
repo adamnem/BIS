@@ -1,0 +1,48 @@
+<div class="sl nv"><div class="in"><b class="no">3.4</b><i class="ru"></i><h2>Dates and text</h2><p>Deadlines and messages</p></div></div><div class="sl big"><div class="in"><h2>After this topic, you can</h2><ul><li>Calculate days, workdays, and due dates</li><li>Combine and format text with TEXTJOIN, CONCAT, and TEXT</li></ul></div></div><div class="sl"><div class="in"><h2>Dates are numbers</h2><div class="bigf"><code>3/1/2027</code><b>46447</b><span>Days since the start of 1900</span></div><p>That’s why you can subtract them. It’s also why a date sometimes shows up as a strange number. Change the format, and it’s a date again.</p>
+</div></div><div class="sl"><div class="in"><h2>Which one do you need?</h2><table class="t">
+<tr>
+<th>Question</th>
+<th>Function</th>
+</tr>
+<tr>
+<td>How many days between?</td>
+<td><code>DAYS(end, start)</code></td>
+</tr>
+<tr>
+<td>How many workdays?</td>
+<td><code>NETWORKDAYS(start, end)</code></td>
+</tr>
+<tr>
+<td>What date is ten workdays later?</td>
+<td><code>WORKDAY(start, 10)</code></td>
+</tr>
+<tr>
+<td>The same day next month?</td>
+<td><code>EDATE(start, 1)</code></td>
+</tr>
+</table>
+<p><b>Careful:</b> DAYS puts the end first. NETWORKDAYS puts the start first.</p>
+</div></div><div class="sl"><div class="in"><h2>Put words and numbers together</h2><table class="t">
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td>Joins two pieces</td>
+</tr>
+<tr>
+<td><code>TEXTJOIN</code></td>
+<td>Joins many, with something in between</td>
+</tr>
+<tr>
+<td><code>TEXT</code></td>
+<td>Decides how a number or date looks</td>
+</tr>
+</table>
+</div></div><div class="sl"><div class="in"><h2>Why you need TEXT</h2><div class="bigf"><code>="Ships "&amp;B4</code><b>Ships 46461</b><span>Without TEXT</span></div><div class="bigf"><code>="Ships "&amp;TEXT(B4,"mmmm d")</code><b>Ships March 15</b><span>With TEXT</span></div></div></div><div class="sl wp"><div class="in"><h2>Clean up messy text</h2><div class="c2"><div><ul>
+<li><b>TRIM</b> removes extra spaces, a common reason lookups fail</li>
+<li><b>PROPER</b> changes WILLIMANTIC to Willimantic</li>
+<li><b>UPPER</b> and <b>LOWER</b> change everything</li>
+</ul>
+</div><div><div class="gpp"><svg aria-label="Three messy entries, and the cleaned up version of each." role="img" viewbox="0 0 460 172" xmlns="http://www.w3.org/2000/svg"><rect fill="#F4F5F6" height="42" rx="0" stroke="#A9B0B5" stroke-width="1" width="228" x="2" y="2"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="bold" text-anchor="start" x="11" y="28.58">What came in</text><rect fill="#F4F5F6" height="42" rx="0" stroke="#A9B0B5" stroke-width="1" width="228" x="230" y="2"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="bold" text-anchor="start" x="239" y="28.58">What you want</text><rect fill="#FFFFFF" height="42" rx="0" stroke="#A9B0B5" stroke-width="1" width="228" x="2" y="44"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="normal" text-anchor="start" x="11" y="70.58">␣␣Walt Brennan</text><rect fill="#DFF0E5" height="42" rx="0" stroke="#A9B0B5" stroke-width="1" width="228" x="230" y="44"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="bold" text-anchor="start" x="239" y="70.58">Walt Brennan</text><rect fill="#FFFFFF" height="42" rx="0" stroke="#A9B0B5" stroke-width="1" width="228" x="2" y="86"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="normal" text-anchor="start" x="11" y="112.58">WILLIMANTIC</text><rect fill="#DFF0E5" height="42" rx="0" stroke="#A9B0B5" stroke-width="1" width="228" x="230" y="86"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="bold" text-anchor="start" x="239" y="112.58">Willimantic</text><rect fill="#FFFFFF" height="42" rx="0" stroke="#A9B0B5" stroke-width="1" width="228" x="2" y="128"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="normal" text-anchor="start" x="11" y="154.58">np1</text><rect fill="#DFF0E5" height="42" rx="0" stroke="#A9B0B5" stroke-width="1" width="228" x="230" y="128"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="bold" text-anchor="start" x="239" y="154.58">NP1</text></svg></div></div></div></div></div><div class="sl talk"><div class="in"><h2>Questions to think about</h2><div class="qa"><b>A shipment takes “ten days.” What would you ask?</b><p>Workdays or calendar days? And when does the count start?</p></div><div class="qa"><b>What doesn’t WORKDAY know?</b><p>Your holidays, unless you list them, and any other day your business is closed.</p></div></div></div>

@@ -1,0 +1,25 @@
+<div class="sl nv"><div class="in"><b class="no">3.1</b><i class="ru"></i><h2>Logic, helper columns, and nested functions</h2><p>Rules, steps, and one formula or five</p></div></div><div class="sl big"><div class="in"><h2>After this topic, you can</h2><ul><li>Test more than one condition with AND and OR, and choose among several results with the IFS function</li><li>Break a calculation into helper columns, and decide when nesting is the better choice</li><li>Find the step where an error started</li></ul></div></div><div class="sl"><div class="in"><h2>Test more than one thing</h2><table class="t">
+<tr>
+<th>Function</th>
+<th>It’s TRUE when</th>
+</tr>
+<tr>
+<td><code>AND(a, b)</code></td>
+<td>Both are true</td>
+</tr>
+<tr>
+<td><code>OR(a, b)</code></td>
+<td>At least one is true</td>
+</tr>
+<tr>
+<td><code>NOT(a)</code></td>
+<td>It isn’t true</td>
+</tr>
+</table>
+<p>On their own, they answer TRUE or FALSE. Put them inside IF to say something more useful.</p>
+</div></div><div class="sl"><div class="in"><h2>AND inside IF</h2><div class="bigf"><code>=IF(AND(C2="East",E2&gt;250),"Bonus","No bonus")</code><b>Bonus</b><span>Owen’s order is from the East, and it’s 300 boxes.</span></div><p>Work from the inside out. AND runs first, and IF uses its answer.</p>
+</div></div><div class="sl"><div class="in"><h2>More than two results: the IFS function</h2><div class="bigf"><code>=IFS(E3&gt;=400,5%,E3&gt;=250,4%,TRUE,3%)</code><b>5%</b><span>It stops at the first test that’s true.</span></div><p>Order matters. If the 250 test came first, 450 boxes would only earn 4%.</p>
+</div></div><div class="sl"><div class="in"><h2>Helper columns</h2><div class="xl scroll"><table><tr><th></th><th>B</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr><tr class="h"><th>1</th><td class="">Rep</td><td class="">Boxes</td><td class="">Revenue</td><td class="">Rate</td><td class="">Commission</td><td class="">Price per box</td><td class="">$6.50</td></tr><tr><th>2</th><td class="">Owen</td><td class="n">300</td><td class="n">$1,950.00</td><td class="n">4%</td><td class="n">$78.00</td><td class=""></td><td class=""></td></tr><tr><th>3</th><td class="">Rafael</td><td class="n">450</td><td class="n">$2,925.00</td><td class="n">5%</td><td class="n">$146.25</td><td class=""></td><td class=""></td></tr><tr><th>4</th><td class="">Lucia</td><td class="n">200</td><td class="n">$1,300.00</td><td class="n">3%</td><td class="n">$39.00</td><td class=""></td><td class=""></td></tr><tr><th>5</th><td class="">Walt</td><td class="n">350</td><td class="n">$2,275.00</td><td class="n">4%</td><td class="n">$91.00</td><td class=""></td><td class=""></td></tr><tr><th>6</th><td class="">Owen</td><td class="n">150</td><td class="n">$975.00</td><td class="n">3%</td><td class="n">$29.25</td><td class=""></td><td class=""></td></tr></table></div><p>Each column does one job, so you can check each step.</p>
+</div></div><div class="sl"><div class="in"><h2>Helper columns or nesting?</h2><div class="c2"><div><p><b>Helper columns</b> when the steps matter, someone else will use it, or you’re still working it out.</p>
+</div><div><p><b>Nesting</b> when it’s short, you’re sure of it, and extra columns would get in the way.</p>
+</div></div></div></div><div class="sl talk"><div class="in"><h2>Questions to think about</h2><div class="qa"><b>What happens if you swap AND for OR?</b><p>More orders qualify. Walt’s 350 boxes miss the bonus with AND, and get it with OR.</p></div><div class="qa"><b>Which is easier to check, one long formula or four short ones?</b><p>Four short ones. You can see each answer and spot the first one that’s wrong.</p></div><div class="qa"><b>How do you find where an error started?</b><p>Go back one column at a time. Stop at the first value that’s wrong.</p></div></div></div>

@@ -1,0 +1,164 @@
+<section><h2>What this topic covers</h2><p>Real questions usually have more than one part. This topic shows you how to test several conditions, work through a longer calculation in steps, and find the step that went wrong.</p></section><section class=card><h3>After this topic, you can</h3><ul><li>Test more than one condition with AND and OR, and choose among several results with the IFS function</li><li>Break a calculation into helper columns, and decide when nesting is the better choice</li><li>Find the step where an error started</li></ul></section><section><h2>The case: who earns what?</h2>
+<p>It’s time to pay the sales team at Nutmeg Provisions, and Marcus has handed you the orders log. Each row is one order. The company now charges $6.50 for every box, stored in J1.</p>
+<div class="xl scroll"><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>I</th><th>J</th></tr><tr class=h><th>1</th><td class=" ">Order ID</td><td class=" ">Rep</td><td class=" ">Region</td><td class=" ">Quarter</td><td class=" ">Boxes</td><td class=" ">Price per box</td><td class=" ">$6.50</td></tr><tr><th>2</th><td class=" ">NP101</td><td class=" ">Owen</td><td class=" ">East</td><td class=" ">Q1</td><td class=" n">300</td><td class=" "></td><td class=" "></td></tr><tr><th>3</th><td class=" ">NP102</td><td class=" ">Rafael</td><td class=" ">East</td><td class=" ">Q1</td><td class=" n">450</td><td class=" "></td><td class=" "></td></tr><tr><th>4</th><td class=" ">NP103</td><td class=" ">Lucia</td><td class=" ">West</td><td class=" ">Q2</td><td class=" n">200</td><td class=" "></td><td class=" "></td></tr><tr><th>5</th><td class=" ">NP104</td><td class=" ">Walt</td><td class=" ">West</td><td class=" ">Q1</td><td class=" n">350</td><td class=" "></td><td class=" "></td></tr><tr><th>6</th><td class=" ">NP105</td><td class=" ">Owen</td><td class=" ">East</td><td class=" ">Q2</td><td class=" n">150</td><td class=" "></td><td class=" "></td></tr></table></div>
+<h3 id="the-bonus">The bonus</h3>
+<p>An order gets a bonus if it’s from the East region <b>and</b> it’s greater than 250 boxes. If not, there’s no bonus.</p>
+<p><b>Your question:</b> which orders get the bonus?</p>
+<h3 id="the-commission">The commission</h3>
+<p>Every order earns commission by size:</p>
+<div class=scroll><table class=t>
+
+<tr>
+<th>Order size</th>
+<th>Rate</th>
+</tr>
+
+
+<tr>
+<td>400 boxes or more</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>250 to 399 boxes</td>
+<td>4%</td>
+</tr>
+<tr>
+<td>Under 250 boxes</td>
+<td>3%</td>
+</tr>
+
+</table></div>
+<p><b>Your question:</b> how much does each order pay?</p>
+</section><section><h2>Part 1: Asking a yes-or-no question</h2>
+<p>To qualify for the bonus, an order has to be from the East and over 250 boxes. AND and OR check conditions and answer TRUE or FALSE. <b>AND</b> needs every condition to be true. <b>OR</b> needs only one.</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+
+<tr>
+<th>Order</th>
+<th>Formula</th>
+<th>Answer</th>
+</tr>
+
+
+<tr>
+<td><b>Owen, row 2:</b> East, 300 boxes</td>
+<td><code>=AND(C2="East",E2&gt;250)</code></td>
+<td><b>TRUE</b>. Both are true.</td>
+</tr>
+<tr>
+<td><b>Walt, row 5:</b> West, 350 boxes</td>
+<td><code>=AND(C5="East",E5&gt;250)</code></td>
+<td><b>FALSE</b>. It’s from the West.</td>
+</tr>
+<tr>
+<td><b>Walt, row 5,</b> with OR instead</td>
+<td><code>=OR(C5="East",E5&gt;250)</code></td>
+<td><b>TRUE</b>. One is enough.</td>
+</tr>
+
+</table></div>
+<p>The test is the same for every order. Only the row number changes: <code>C2</code> and <code>E2</code> are Owen’s region and boxes, and <code>C5</code> and <code>E5</code> are Walt’s. Text like “East” goes in quotation marks, and numbers don’t.</p>
+</section><section><h2>Turning the answer into a result</h2>
+<p>TRUE and FALSE aren’t much help to a reader. You know IF from Excel 1, so put the test inside it:</p>
+<p><b>Owen, row 2:</b> <code>=IF(AND(C2="East",E2&gt;250),"Bonus","No bonus")</code></p>
+<p>This is a <b>nested function</b>: one function’s answer becomes the next function’s input. Remember PEMDAS from Excel 1? In <code>=(2+3)*4</code>, you work inside the parentheses first. Nested functions work the same way. AND is inside, so it runs first and returns TRUE. Then IF uses that TRUE to show “Bonus.” Copy the formula down: NP101 and NP102 get the bonus, and the other three don’t.</p>
+<div class="try" data-t="xl" data-x="{&quot;ask&quot;: &quot;An order gets a bonus if it’s from the East and over 250 boxes. Write a formula in F2 for Owen’s first order that shows Bonus or No bonus, and still works when it’s copied down.&quot;, &quot;grid&quot;: {&quot;cols&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;, &quot;E&quot;, &quot;F&quot;], &quot;rows&quot;: [[&quot;Order ID&quot;, &quot;Rep&quot;, &quot;Region&quot;, &quot;Quarter&quot;, &quot;Boxes&quot;, &quot;Bonus?&quot;], [&quot;NP101&quot;, &quot;Owen&quot;, &quot;East&quot;, &quot;Q1&quot;, &quot;300&quot;, &quot;&quot;], [&quot;NP102&quot;, &quot;Rafael&quot;, &quot;East&quot;, &quot;Q1&quot;, &quot;450&quot;, &quot;&quot;], [&quot;NP103&quot;, &quot;Lucia&quot;, &quot;West&quot;, &quot;Q2&quot;, &quot;200&quot;, &quot;&quot;], [&quot;NP104&quot;, &quot;Walt&quot;, &quot;West&quot;, &quot;Q1&quot;, &quot;350&quot;, &quot;&quot;], [&quot;NP105&quot;, &quot;Owen&quot;, &quot;East&quot;, &quot;Q2&quot;, &quot;150&quot;, &quot;&quot;]]}, &quot;target&quot;: &quot;F2&quot;, &quot;ref&quot;: &quot;=IF(AND(C2=\&quot;East\&quot;,E2&gt;250),\&quot;Bonus\&quot;,\&quot;No bonus\&quot;)&quot;, &quot;copy&quot;: [3, 4, 5, 6], &quot;alts&quot;: [{&quot;C2&quot;: &quot;West&quot;}, {&quot;E2&quot;: 250}], &quot;copyMsg&quot;: &quot;It works for Owen, but check the other rows.&quot;, &quot;altMsg&quot;: &quot;That’s right for Owen’s order now, but not if the region or the boxes change. Test both.&quot;, &quot;hint&quot;: &quot;Put `AND(C2=\&quot;East\&quot;,E2&gt;250)` inside IF as the test.&quot;, &quot;why&quot;: &quot;AND checks both conditions, and IF turns the answer into words.&quot;}"><h3>Try it: bonus or not?</h3><p>An order gets a bonus if it’s from the East and over 250 boxes. Write a formula in F2 for Owen’s first order that shows Bonus or No bonus, and still works when it’s copied down.</p><div class="xl scroll"><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr class=h><th>1</th><td>Order ID</td><td>Rep</td><td>Region</td><td>Quarter</td><td>Boxes</td><td>Bonus?</td></tr><tr><th>2</th><td>NP101</td><td>Owen</td><td>East</td><td>Q1</td><td>300</td><td class=act></td></tr><tr><th>3</th><td>NP102</td><td>Rafael</td><td>East</td><td>Q1</td><td>450</td><td></td></tr><tr><th>4</th><td>NP103</td><td>Lucia</td><td>West</td><td>Q2</td><td>200</td><td></td></tr><tr><th>5</th><td>NP104</td><td>Walt</td><td>West</td><td>Q1</td><td>350</td><td></td></tr><tr><th>6</th><td>NP105</td><td>Owen</td><td>East</td><td>Q2</td><td>150</td><td></td></tr></table></div></div>
+</section><section><h2>Part 2: Choosing from more than two results</h2>
+<p>Commission is separate from the bonus. It has three possible rates, and one IF function only gives you two results. The <b>IFS function</b> is a newer, separate function that holds several logical tests at once. Each range becomes one test and one rate:</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+
+
+<tr>
+<th>Order size</th>
+<th>Test</th>
+<th>Rate</th>
+<th>What happens</th>
+</tr>
+
+
+<tr>
+<td>400 or more</td>
+<td><code>E3&gt;=400</code></td>
+<td>5%</td>
+<td>Excel checks this first.</td>
+</tr>
+<tr>
+<td>250 to 399</td>
+<td><code>E3&gt;=250</code></td>
+<td>4%</td>
+<td>Orders of 400 or more already stopped above.</td>
+</tr>
+<tr>
+<td>Under 250</td>
+<td><code>TRUE</code></td>
+<td>3%</td>
+<td>This catches everything left.</td>
+</tr>
+
+</table></div>
+<p><b>Rafael, row 3:</b> <code>=IFS(E3&gt;=400,5%,E3&gt;=250,4%,TRUE,3%)</code></p>
+<p>Excel <b>stops at the first test that’s true</b>, so start with the largest orders. Rafael’s 450 boxes pass the first test and earn 5%. Leave off <code>TRUE,3%</code> and small orders return <code>#N/A</code>.</p>
+<div class="old"><div class="lb">Learned it another way?</div><p>You may have learned <b>nested IF functions</b>, where one IF function sits inside another: <code>=IF(E3&gt;=400,5%,IF(E3&gt;=250,4%,3%))</code>. That still works, and you’ll see it in older workbooks. The IFS function gives the same answer by listing every test inside one function.</p>
+</div></section><section><h2>Giving each step its own column</h2>
+<p>You have the rate. Now, how much does each order pay? That takes three steps: revenue, commission rate, and commission. Each step depends on the one before it.</p>
+<p>You could do it all in one cell. I prefer <b>helper columns</b>, where each step gets its own column. For Rafael’s order in row 3:</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+
+<tr>
+<th>Step</th>
+<th>Formula</th>
+<th>Result</th>
+</tr>
+
+
+<tr>
+<td><b>F. Revenue</b></td>
+<td><code>=E3*$J$1</code></td>
+<td>450 × $6.50 = $2,925.00</td>
+</tr>
+<tr>
+<td><b>G. Rate</b></td>
+<td><code>=IFS(E3&gt;=400,5%,E3&gt;=250,4%,TRUE,3%)</code></td>
+<td>5%</td>
+</tr>
+<tr>
+<td><b>H. Commission</b></td>
+<td><code>=F3*G3</code></td>
+<td>$2,925.00 × 5% = $146.25</td>
+</tr>
+
+</table></div>
+<div class="xl scroll"><table><tr><th></th><th>B</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th></tr><tr class=h><th>1</th><td class=" ">Rep</td><td class=" ">Boxes</td><td class=" ">Revenue</td><td class=" ">Rate</td><td class=" ">Commission</td><td class=" ">Price per box</td><td class=" ">$6.50</td></tr><tr><th>2</th><td class=" ">Owen</td><td class=" n">300</td><td class=" n">$1,950.00</td><td class=" n">4%</td><td class=" n">$78.00</td><td class=" "></td><td class=" "></td></tr><tr><th>3</th><td class=" ">Rafael</td><td class=" n">450</td><td class=" n">$2,925.00</td><td class=" n">5%</td><td class=" n">$146.25</td><td class=" "></td><td class=" "></td></tr><tr><th>4</th><td class=" ">Lucia</td><td class=" n">200</td><td class=" n">$1,300.00</td><td class=" n">3%</td><td class=" n">$39.00</td><td class=" "></td><td class=" "></td></tr><tr><th>5</th><td class=" ">Walt</td><td class=" n">350</td><td class=" n">$2,275.00</td><td class=" n">4%</td><td class=" n">$91.00</td><td class=" "></td><td class=" "></td></tr><tr><th>6</th><td class=" ">Owen</td><td class=" n">150</td><td class=" n">$975.00</td><td class=" n">3%</td><td class=" n">$29.25</td><td class=" "></td><td class=" "></td></tr></table></div>
+<p>Columns A, C, and D are hidden to save space. Rafael’s commission in H3 comes from his revenue and rate. Every revenue formula uses the price in J1.</p>
+<p>Write the formulas once, then copy them down. The dollar signs in <code>$J$1</code> keep every row pointed at the same price. The five commissions add up to $383.50.</p>
+</section><section><h2>Seeing where a mistake starts</h2>
+<p>Here’s why I like helper columns. Suppose you put the 250 test before the 400 test. Rafael’s 450 boxes pass the 250 test, so Excel stops there and gives him 4%.</p>
+<p><b>All in one cell</b></p>
+<p>You see <b>$117.00</b>. It looks like a perfectly normal commission, so you’d probably miss it.</p>
+<p><b>Helper columns</b></p>
+<p>You see <b>$2,925.00, 4%, $117.00</b>. The largest order on the sheet has a 4% rate, and that’s your clue.</p>
+<p>Excel won’t warn you, because nothing is broken. The formula did exactly what you asked. When a number looks off, go back one step at a time until you find the first value that’s wrong.</p>
+</section><section><h2>Following the trail</h2>
+<p>When one value feeds another, two tools on the Formulas tab draw arrows to show the connections. <b>Trace Precedents</b> points to the cells that feed the one you selected. <b>Trace Dependents</b> points to the cells that rely on it.</p><figure class="wtc"><figcaption><span>Where to click:</span> <b>Formulas</b> tab, <b>Formula Auditing</b> group, <b>Trace Precedents</b></figcaption><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 134" role="img" aria-label="The Formulas tab, with the Formula Auditing group picked out, and Trace Precedents circled"><rect x="1" y="1" width="342" height="132" fill="#FFFFFF" stroke="#A9B0B5" stroke-width="1.5" rx="6"/><text x="13" y="20" text-anchor="start" font-family="Body" font-size="12.5" font-weight="normal" fill="#4E585E">Home</text><text x="65.0215" y="20" text-anchor="start" font-family="Body" font-size="12.5" font-weight="normal" fill="#4E585E">Insert</text><text x="115.639" y="20" text-anchor="start" font-family="Body" font-size="12.5" font-weight="bold" fill="#14213D">Formulas</text><rect x="115.638671875" y="26" width="57" height="3" fill="#17653A"/><text x="189.297" y="20" text-anchor="start" font-family="Body" font-size="12.5" font-weight="normal" fill="#4E585E">Data</text><path d="M1 30h342" stroke="#D9DCDE"/><text x="11" y="48" text-anchor="start" font-family="Body" font-size="10.6" font-weight="normal" fill="#4E585E">Function Library</text><text x="108.227" y="48" text-anchor="start" font-family="Body" font-size="10.6" font-weight="normal" fill="#4E585E">Defined Names</text><rect x="201.46" y="35" width="100.737" height="18" fill="#DFF0E5" stroke="#17653A" stroke-width="1.5" rx="4"/><text x="251.829" y="48" text-anchor="middle" font-family="Body" font-size="10.6" font-weight="bold" fill="#14213D">Formula Auditing</text><rect x="74" y="71" width="10" height="8" fill="#DFF0E5" stroke="#14213D" stroke-width="1.4" rx="0"/><path d="M60.0 67l11 6M60.0 83l11 -6m-4 -.5l4 .5l-1.6 3.6M67.4 73h4l-2 -3.4" fill="none" stroke="#17653A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="72" y="102" text-anchor="middle" font-family="Body" font-size="12" font-weight="normal" fill="#14213D">Trace</text><text x="72" y="116" text-anchor="middle" font-family="Body" font-size="12" font-weight="normal" fill="#14213D">Precedents</text><rect x="25" y="58" width="94" height="66" fill="none" stroke="#17653A" stroke-width="3" rx="6"/><rect x="160" y="71" width="10" height="8" fill="#DFF0E5" stroke="#14213D" stroke-width="1.4" rx="0"/><path d="M172.0 73l11 -6m-4 0h4l-1.6 3.6M172.0 77l11 6m-4 0h4l-1.6 -3.6" fill="none" stroke="#17653A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="172" y="102" text-anchor="middle" font-family="Body" font-size="12" font-weight="normal" fill="#14213D">Trace</text><text x="172" y="116" text-anchor="middle" font-family="Body" font-size="12" font-weight="normal" fill="#14213D">Dependents</text><rect x="260" y="67" width="24" height="17" fill="#FFFFFF" stroke="#14213D" stroke-width="1.5" rx="0"/><text x="272" y="80" text-anchor="middle" font-family="Body" font-size="12" font-weight="bold" fill="#17653A">=fx</text><text x="272" y="102" text-anchor="middle" font-family="Body" font-size="12" font-weight="normal" fill="#14213D">Show</text><text x="272" y="116" text-anchor="middle" font-family="Body" font-size="12" font-weight="normal" fill="#14213D">Formulas</text></svg></figure>
+<p>Check dependents before you delete or type over a helper column. If you remove the Rate column, every commission turns into a <code>#REF!</code> error. If you type over a rate, the commission changes and nothing tells you why.</p>
+</section><section><h2>Deciding when to nest</h2>
+<p>Nested functions aren’t wrong. In the bonus example, nobody needs to see TRUE or FALSE, so one short formula works well. Commission is different: you’d want to see the revenue and the rate to check the result. You’ll also need to read nested formulas, because coworkers write them and so does Copilot.</p>
+<blockquote>
+<p>Short and easy to read? Nest it. Need to see or check a value along the way? Give it its own column.</p>
+</blockquote>
+</section><section><h2>Check your understanding</h2><ol><li>What does <code>=AND(C4="West",E4&gt;250)</code> return for Lucia’s order, and why?</li><li>Walt ordered 350 boxes. What are his rate and his commission?</li><li>A coworker’s formula is <code>=IFS(E2&gt;=250,4%,E2&gt;=400,5%,TRUE,3%)</code>. Which orders get the wrong rate?</li><li>You need each order’s revenue, a discount based on that revenue, and the final price. Would you nest or use helper columns? Explain your choice.</li></ol><div class=card><h3>Answers</h3><ol><li>FALSE. The order is from the West, but 200 isn’t over 250. AND needs both.</li><li>4% and $91.00. His revenue is $2,275.00.</li><li>Orders of 400 or more. They pass the 250 test first, so they never reach the 5% test.</li><li>Helper columns are the stronger choice. You’d want to see the revenue and the discount to check the final price, and the revenue gets used twice.</li></ol></div></section>

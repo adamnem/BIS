@@ -1,0 +1,48 @@
+<section class=card><h3>Guiding question</h3><p>How do you keep a secret on a public network?</p></section><section><h2>What this topic covers</h2><p>Information passes through a lot of hands on its way to you. This topic explains how to keep it private, prove who sent it, and get ready for what’s next.</p></section><section class=card><h3>After this topic, you can</h3><p>Explain how encryption protects information, and what it can’t do</p></section><section><h2>The case: a coded note</h2>
+<p>A coded note is waiting on Rafael’s desk, and it’s signed “Priya.” He cracks it in under a minute: <i>Email the price list to our new partner.</i> There’s an address at the bottom, so he sends it.</p>
+<p>The note was a test. Priya had asked Owen to see whether people check who a message is from. He added a code because a message feels more believable when you had to work for it.</p>
+</section><section><h2>How do you hide a message?</h2>
+<p><b>Encryption</b> scrambles information so that only someone with the right <b>key</b> can read it. Owen moved every letter three places down the alphabet, so his key is the number 3. This code has been around since Julius Caesar, and it has a problem.</p>
+<div class="try" data-t="cipher" data-x="{&quot;ask&quot;: &quot;Type a message and choose a key. Then see how long the secret lasts when someone tries every key.&quot;, &quot;msg&quot;: &quot;Email the price list to our new partner&quot;}"><h3>Try it: crack the code</h3><p>Move each letter of “Email the price list to our new partner” three places down the alphabet. Then ask a friend to work out the key.</p></div>
+<p>There are only 25 keys to try, which is why Rafael cracked it so fast. Modern encryption works on the same idea, with so many possible keys that trying them all isn’t realistic. The method isn’t a secret. Only the key is.</p>
+</section><section><h2>How do you share a key with a stranger?</h2>
+<p>Suppose Owen and Priya want to plan the next test in private. If they use the same key, Owen has to get it to her somehow, and someone might be listening. <b>Public key encryption</b> solves this with a pair of keys:</p>
+<ul>
+<li>Your <b>public key</b> is like an open padlock. You can hand out copies to anyone, and they can lock a box with it.</li>
+<li>Your <b>private key</b> is the only thing that opens it. It never leaves you.</li>
+</ul>
+<p>Your browser uses this idea every time you visit a new site, to agree on a shared key that nobody else can see.</p>
+<p>It works for proving who you are, too. Your private key can create a <b>digital signature</b>, and anyone with your public key can check that it came from you and that nothing was changed. Rafael never asked for one. A code can hide a message, but it doesn’t prove who sent it, even if there’s a name at the bottom.</p>
+</section><section><h2>Where do you already use it?</h2>
+<div class=scroll><table class=t>
+
+
+
+
+
+<tr>
+<th>Where</th>
+<th>What it protects</th>
+</tr>
+
+
+<tr>
+<td><b>In transit</b></td>
+<td>Information on its way, like a page with https in its address</td>
+</tr>
+<tr>
+<td><b>At rest</b></td>
+<td>Information that’s stored, like the files on a locked phone or laptop</td>
+</tr>
+<tr>
+<td><b>End to end</b></td>
+<td>Messages that only the sender and receiver can read, not even the company that runs the app</td>
+</tr>
+
+</table></div>
+<div class="try" data-t="sort" data-x="{&quot;ask&quot;: &quot;Would encryption protect you here?&quot;, &quot;opts&quot;: [&quot;Yes&quot;, &quot;No&quot;], &quot;items&quot;: [[&quot;Someone on the coffee shop’s Wi-Fi tries to read your messages&quot;, 0, &quot;If the connection is encrypted, all they see is scrambled data.&quot;], [&quot;You type your password into a fake site&quot;, 1, &quot;It’s delivered safely, right to the thief.&quot;], [&quot;A coworker with access downloads the customer list&quot;, 1, &quot;They have permission, so the system unlocks it for them. That’s an access problem, and it’s in topic 6.4.&quot;], [&quot;Your locked, encrypted laptop is stolen&quot;, 0, &quot;The files can’t be read without your password, so make it a good one.&quot;]]}"><h3>Try it: what can encryption do?</h3><p>Would encryption protect you here?</p><p><b>Choices:</b> Yes, No</p><ul><li>Someone on the coffee shop’s Wi-Fi tries to read your messages</li><li>You type your password into a fake site</li><li>A coworker with access downloads the customer list</li><li>Your locked, encrypted laptop is stolen</li></ul></div>
+</section><section><h2>What’s post-quantum encryption?</h2>
+<p>Today’s public keys rely on math problems that would take ordinary computers far too long to solve. A powerful enough <b>quantum computer</b> could solve some of them quickly. Nobody is known to have one that powerful yet.</p>
+<p>So why worry now? Someone could copy encrypted data today, keep it, and read it once they can. That matters for anything that has to stay private for decades, like health records. <b>Post-quantum encryption</b> uses different math that’s expected to hold up, and it runs on the computers we already have.</p>
+<div class="card now"><h3>Right now <span>December 2026</span></h3><p>The U.S. standards agency, NIST, approved the first three post-quantum standards in August 2024. In October 2026, it published <a href="https://www.helpnetsecurity.com/2026/10/28/nist-post-quantum-cryptography-migration-roadmap/">a roadmap</a> for retiring today’s public key methods, starting after 2030.</p></div>
+</section><section><h2>Check your understanding</h2><ol><li>A fake bank site has https in its address. Is your password safe there?</li><li>Rafael decoded the message perfectly. What should he have checked before he sent the list?</li><li>Someone emails you their public key. Is that a mistake?</li></ol><div class=card><h3>Answers</h3><ol><li>No. Your connection is encrypted, but it’s going straight to the thief. Encryption hides the message. It doesn’t tell you the other side is honest.</li><li>Who sent it. A digital signature would have shown that it didn’t come from Priya.</li><li>No, it’s meant to be shared. Sending a private key would be a mistake.</li></ol></div></section>

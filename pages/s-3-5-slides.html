@@ -1,0 +1,33 @@
+<div class="sl nv"><div class="in"><b class="no">3.5</b><i class="ru"></i><h2>Financial functions</h2><p>What is a future dollar worth?</p></div></div><div class="sl big"><div class="in"><h2>After this topic, you can</h2><ul><li>Calculate present and future value with PV and FV</li><li>Use NPV to recommend whether an investment is worth it</li></ul></div></div><div class="sl wp"><div class="in"><h2>A dollar now or a dollar later?</h2><div class="c2"><div><p>Money you have today can earn something. So a dollar next year is worth a little less than a dollar now.</p>
+<p>The <b>rate</b> says how much less. It’s a judgment, and it can change your answer.</p>
+</div><div><div class="gpp"><svg aria-label="What $100 is worth today if you get it later, at 6%. Today, $100. In one year, $94.34. In two, $89.00. In three, $83.96." role="img" viewbox="0 0 460 200" xmlns="http://www.w3.org/2000/svg"><text fill="#14213D" font-family="Body" font-size="16" font-weight="normal" text-anchor="end" x="110" y="28">Today</text><rect fill="#17653A" height="36" width="250" x="120" y="4"></rect><text fill="#14213D" font-family="Body" font-size="16" font-weight="bold" text-anchor="start" x="379" y="28">$100.00</text><text fill="#14213D" font-family="Body" font-size="16" font-weight="normal" text-anchor="end" x="110" y="78">In 1 year</text><rect fill="#A9B0B5" height="36" width="236" x="120" y="54"></rect><text fill="#14213D" font-family="Body" font-size="16" font-weight="normal" text-anchor="start" x="364.85" y="78">$94.34</text><text fill="#14213D" font-family="Body" font-size="16" font-weight="normal" text-anchor="end" x="110" y="128">In 2 years</text><rect fill="#A9B0B5" height="36" width="222" x="120" y="104"></rect><text fill="#14213D" font-family="Body" font-size="16" font-weight="normal" text-anchor="start" x="351.5" y="128">$89.00</text><text fill="#14213D" font-family="Body" font-size="16" font-weight="normal" text-anchor="end" x="110" y="178">In 3 years</text><rect fill="#A9B0B5" height="36" width="210" x="120" y="154"></rect><text fill="#14213D" font-family="Body" font-size="16" font-weight="normal" text-anchor="start" x="338.9" y="178">$83.96</text></svg></div></div></div></div></div><div class="sl"><div class="in"><h2>Looking ahead and looking back</h2><table class="t">
+<tr>
+<th>Question</th>
+<th>Function</th>
+</tr>
+<tr>
+<td>What will it grow to?</td>
+<td><code>FV</code></td>
+</tr>
+<tr>
+<td>What is it worth today?</td>
+<td><code>PV</code></td>
+</tr>
+<tr>
+<td>What is a series of payments worth today?</td>
+<td><code>NPV</code></td>
+</tr>
+<tr>
+<td>What’s the payment on a loan?</td>
+<td><code>PMT</code></td>
+</tr>
+</table>
+<p>Match the rate to the payments. Monthly payments need a monthly rate.</p>
+</div></div><div class="sl"><div class="in"><h2>Should we buy it?</h2><div class="xl scroll"><table><tr><th></th><th>A</th><th>B</th></tr><tr class="h"><th>1</th><td class="">Year</td><td class="">Cash</td></tr><tr><th>2</th><td class="">Today</td><td class="n">-$4,000</td></tr><tr><th>3</th><td class="n">1</td><td class="n">$1,100</td></tr><tr><th>4</th><td class="n">2</td><td class="n">$1,100</td></tr><tr><th>5</th><td class="n">3</td><td class="n">$1,100</td></tr><tr><th>6</th><td class="n">4</td><td class="n">$1,100</td></tr></table></div><p>It costs $4,000 and saves $4,400 in all. Is that enough?</p>
+</div></div><div class="sl"><div class="in"><h2>Bring it back to today</h2><div class="bigf"><code>=NPV(6%,B3:B6)</code><b>$3,812</b><span>What the savings are worth now</span></div><div class="bigf"><code>=NPV(6%,B3:B6)+B2</code><b>-$188</b><span>After you subtract today’s cost</span></div><p>Leave today’s cost out of NPV. It thinks the first number is a year away.</p>
+</div></div><div class="sl wp"><div class="in"><h2>The number isn’t the decision</h2><div class="c2"><div><ul>
+<li>What rate did you use, and why?</li>
+<li>What if the savings are $1,200?</li>
+<li>What happens if you do nothing?</li>
+</ul>
+<div class="key">Give the result, the assumption, and what would change your mind.</div></div><div><div class="gpp"><svg aria-label="With savings of $1,100 a year, it falls short by $188. With $1,200, it comes out ahead by $158." role="img" viewbox="0 0 460 142" xmlns="http://www.w3.org/2000/svg"><rect fill="#F4F5F6" height="46" rx="0" stroke="#A9B0B5" stroke-width="1" width="190" x="2" y="2"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="bold" text-anchor="start" x="11" y="30.58">Savings a year</text><rect fill="#F4F5F6" height="46" rx="0" stroke="#A9B0B5" stroke-width="1" width="266" x="192" y="2"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="bold" text-anchor="start" x="201" y="30.58">Worth it at 6%?</text><rect fill="#FFFFFF" height="46" rx="0" stroke="#A9B0B5" stroke-width="1" width="190" x="2" y="48"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="normal" text-anchor="start" x="11" y="76.58">$1,100</text><rect fill="#FFFFFF" height="46" rx="0" stroke="#A9B0B5" stroke-width="1" width="266" x="192" y="48"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="normal" text-anchor="start" x="201" y="76.58">No, short by $188</text><rect fill="#FFFFFF" height="46" rx="0" stroke="#A9B0B5" stroke-width="1" width="190" x="2" y="94"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="normal" text-anchor="start" x="11" y="122.58">$1,200</text><rect fill="#DFF0E5" height="46" rx="0" stroke="#A9B0B5" stroke-width="1" width="266" x="192" y="94"></rect><text fill="#14213D" font-family="Body" font-size="15.5" font-weight="bold" text-anchor="start" x="201" y="122.58">Yes, ahead by $158</text></svg></div></div></div></div></div><div class="sl talk"><div class="in"><h2>Questions to think about</h2><div class="qa"><b>Would you rather have $100 today or $110 next year?</b><p>It depends on what you could earn. At 6%, $100 becomes $106, so waiting wins. At 12%, it becomes $112, so it doesn’t.</p></div><div class="qa"><b>When would you buy something with a negative NPV?</b><p>When you need it for another reason, like safety or a legal rule. The number tells you what that reason costs.</p></div></div></div>

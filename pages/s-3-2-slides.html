@@ -1,0 +1,36 @@
+<div class="sl nv"><div class="in"><b class="no">3.2</b><i class="ru"></i><h2>Conditional and database functions</h2><p>Questions with more than one condition</p></div></div><div class="sl big"><div class="in"><h2>After this topic, you can</h2><ul><li>Total, average, or count records that meet several conditions with SUMIFS, AVERAGEIFS, and COUNTIFS</li><li>Set up a criteria range for DSUM, and explain when SUMIFS is simpler</li></ul></div></div><div class="sl"><div class="in"><h2>One condition, or several?</h2><table class="t">
+<tr>
+<th>Question</th>
+<th>Function</th>
+</tr>
+<tr>
+<td>How much in all?</td>
+<td><code>SUMIFS</code></td>
+</tr>
+<tr>
+<td>How much on average?</td>
+<td><code>AVERAGEIFS</code></td>
+</tr>
+<tr>
+<td>How many?</td>
+<td><code>COUNTIFS</code></td>
+</tr>
+</table>
+<p>Every condition is a pair: where to look, and what to match.</p>
+</div></div><div class="sl"><div class="in"><h2>Read it out loud</h2><div class="bigf"><code>=SUMIFS(E2:E6,C2:C6,"East",D2:D6,"Q1")</code><b>750</b><span>Add these, where this is East, and this is Q1.</span></div><div class="xl scroll"><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr><tr class="h"><th>1</th><td class="">Order ID</td><td class="">Rep</td><td class="">Region</td><td class="">Quarter</td><td class="">Boxes</td></tr><tr><th>2</th><td class="">NP101</td><td class="">Owen</td><td class="">East</td><td class="">Q1</td><td class="n">300</td></tr><tr><th>3</th><td class="">NP102</td><td class="">Rafael</td><td class="">East</td><td class="">Q1</td><td class="n">450</td></tr><tr><th>4</th><td class="">NP103</td><td class="">Lucia</td><td class="">West</td><td class="">Q2</td><td class="n">200</td></tr><tr><th>5</th><td class="">NP104</td><td class="">Walt</td><td class="">West</td><td class="">Q1</td><td class="n">350</td></tr><tr><th>6</th><td class="">NP105</td><td class="">Owen</td><td class="">East</td><td class="">Q2</td><td class="n">150</td></tr></table></div></div></div><div class="sl"><div class="in"><h2>Watch the order</h2><table class="t">
+<tr>
+<th>Function</th>
+<th>What comes first</th>
+</tr>
+<tr>
+<td><code>SUMIF</code></td>
+<td>Where to look</td>
+</tr>
+<tr>
+<td><code>SUMIFS</code></td>
+<td>What to add</td>
+</tr>
+</table>
+<div class="key">Use SUMIFS every time, and you only have to remember one order.</div></div></div><div class="sl"><div class="in"><h2>Comparisons go in quotation marks</h2><div class="bigf"><code>=COUNTIFS(E2:E6,"&gt;250")</code><b>3</b><span>Orders over 250 boxes</span></div><div class="bigf"><code>=COUNTIFS(E2:E6,"&gt;250",C2:C6,"East")</code><b>2</b><span>The same, but only from the East</span></div></div></div><div class="sl"><div class="in"><h2>An older way: DSUM</h2><div class="xl scroll"><table><tr><th></th><th>G</th><th>H</th></tr><tr class="h"><th>1</th><td class="">Region</td><td class="">Quarter</td></tr><tr><th>2</th><td class="">East</td><td class="">Q1</td></tr></table></div><p><b>Same row</b> means <i>and</i>. <b>Different rows</b> mean <i>or</i>.</p>
+<p>It’s handy when several conditions could count, or when you open someone else’s workbook.</p>
+</div></div><div class="sl talk"><div class="in"><h2>Questions to think about</h2><div class="qa"><b>How do you turn “How did we do in the East?” into a SUMIFS?</b><p>Decide what to add up, boxes or dollars, and for which quarter. The question doesn’t say.</p></div><div class="qa"><b>Should the conditions go in the formula or on the sheet?</b><p>On the sheet, if people will change them. In the formula, if they won’t.</p></div></div></div>

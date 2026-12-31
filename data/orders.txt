@@ -1,0 +1,28 @@
+CREATE TABLE Customers (CustomerID INTEGER PRIMARY KEY, CustomerName TEXT, City TEXT, Rep TEXT);
+INSERT INTO Customers VALUES
+(1, 'Eastside School District', 'Willimantic', 'Owen'),
+(2, 'Harper Gym', 'Mansfield', 'Lucia'),
+(3, 'Blue Ridge Realty', 'Willimantic', 'Rafael'),
+(4, 'Northside Library', 'Storrs', 'Owen'),
+(5, 'Riverside Market', 'Norwich', 'Walt'),
+(6, 'Valley Travel', 'Willimantic', 'Lucia');
+CREATE TABLE Orders (OrderID INTEGER PRIMARY KEY, FKCustomerID INTEGER, OrderDate TEXT, Product TEXT, Boxes INTEGER, Total NUMERIC);
+INSERT INTO Orders VALUES
+(101, 1, '2027-01-08', 'Kettle Chips', 120, 780),
+(102, 2, '2027-01-11', 'Granola Bars', 20, 180),
+(103, 3, '2027-01-15', 'Kettle Chips', 60, 390),
+(104, 1, '2027-02-03', 'Kettle Chips', 140, 910),
+(105, 5, '2027-02-05', 'Granola Bars', 80, 720),
+(106, 4, '2027-02-10', 'Kettle Chips', 40, 260),
+(107, 6, '2027-02-18', 'Maple Popcorn', 30, 150),
+(108, 5, '2027-03-02', 'Granola Bars', 90, 810),
+(109, 3, '2027-03-09', 'Maple Popcorn', 24, 120),
+(110, 1, '2027-03-12', 'Kettle Chips', 160, 1040);
+CREATE TABLE Contacts (ContactID INTEGER PRIMARY KEY, Company TEXT, City TEXT, Phone TEXT, LastOrder TEXT);
+INSERT INTO Contacts VALUES
+(1, 'Harper Gym', 'Mansfield', '860-555-0141', '2027-01-11'),
+(2, 'Harper Gym LLC', 'Mansfield', '860-555-0141', '2027-01-11'),
+(3, 'Blue Ridge Realty', 'Willimantic', NULL, '2027-03-09'),
+(4, 'Valley Travel', 'willimantic', '860-555-0166', '2027-02-18'),
+(5, 'Riverside Market', 'Norwich', '860-555-01', '2027-03-02'),
+(6, 'Northside Library', 'Storrs', '860-555-0119', '2072-02-10');

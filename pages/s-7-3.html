@@ -1,0 +1,404 @@
+<section class=card><h3>Guiding question</h3><p>Why does it sound so sure when it’s wrong?</p></section><section><h2>What this topic covers</h2><p>Chatbots are fluent, fast, and sometimes completely wrong. This topic explains how they work, how the models differ, and how to check what they tell you.</p></section><section class=card><h3>After this topic, you can</h3><p>Choose a kind of model for a job, write a clear prompt, and check the answer against a source outside the conversation</p></section><section><h2>The case: a very good summary</h2>
+<p>Nadia asks an AI tool to summarize the quarter’s orders. It sends back a polished paragraph: “Granola bars were our top seller, with $3,380 in sales.” Marcus loves it, and he’s about to read it to the investors.</p>
+</section><section><h2>How does it write?</h2>
+<p>A <b>large language model</b> learned from an enormous amount of text. When you ask it something, it predicts what’s likely to come next, one small piece at a time. Those pieces are called <b>tokens</b>, and a token is often part of a word. A printed page is roughly 650 of them.</p>
+<p>Companies then train it further to follow instructions, and many tools can also search the web, run code, or read your files. What it can take in at once, including your files and the conversation so far, is its <b>context window</b>. The biggest ones hold about a million tokens, but more isn’t always better. In a very long conversation, it can lose track of things you said at the start.</p>
+</section><section><h2>Are they all the same?</h2>
+<p>No. Most companies sell a family of models, a bit like small, medium, and large. The bigger ones can handle harder work. The smaller ones answer faster and cost much less to run.</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+
+
+
+<tr>
+<th>Size</th>
+<th>Good for</th>
+<th>OpenAI</th>
+<th>Anthropic</th>
+<th>Google</th>
+</tr>
+
+
+<tr>
+<td><b>Large</b></td>
+<td>The hardest, longest jobs</td>
+<td>GPT-6.3 Astra</td>
+<td>Claude Fable 5.2 and Opus 5.6</td>
+<td>Gemini 4 Carbon</td>
+</tr>
+<tr>
+<td><b>Medium</b></td>
+<td>Everyday work</td>
+<td>GPT-6.2 Sol</td>
+<td>Claude Sonnet 5.6</td>
+<td>Gemini 4 Neon</td>
+</tr>
+<tr>
+<td><b>Small</b></td>
+<td>Quick, simple jobs, and lots of them</td>
+<td>GPT-6 Luna</td>
+<td>Claude Haiku 5.5</td>
+<td>Gemini Helium</td>
+</tr>
+
+</table></div>
+<p>So yes, Haiku is a small model. Companies don’t usually say how big a model really is, so I sorted these by how each company describes them, and by price. The gap can be large. In December 2026, OpenAI charged developers 80 times as much to send text to Astra as to Luna. Free accounts often use a small one.</p>
+<p>Two other terms come up a lot, and neither one is a size:</p>
+<ul>
+<li><b>Frontier model:</b> one of the most capable models anyone has released so far. It’s usually a large one. The list changes every few months, so today’s frontier model is next year’s ordinary one.</li>
+<li><b>Reasoning:</b> working through a problem in steps before answering. This used to be a separate kind of model. Now it’s often a setting, such as “think longer,” and models of any size may have it. It helps with math, planning, and problems with several parts. It’s slower, and it can still be wrong.</li>
+</ul>
+<p>Many tools choose a model for you. Some also show you the steps it took. Reading them can help you find a mistake, but they aren’t a guaranteed record of how the answer was made.</p>
+</section><section><h2>Who makes the frontier models?</h2>
+<p>Five companies come up most often. This list was checked on December 28, 2026, and some of it will be out of date by the time you read it.</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+
+<tr>
+<th>Company</th>
+<th>Newest models</th>
+<th>Where you’d use them</th>
+</tr>
+
+
+<tr>
+<td><b>OpenAI</b></td>
+<td><a href="https://deploymentsafety.openai.com/gpt-6-3-astra">GPT-6.3 Astra</a></td>
+<td><a href="https://chatgpt.com">ChatGPT</a>, and many Microsoft products</td>
+</tr>
+<tr>
+<td><b>Anthropic</b></td>
+<td><a href="https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card">Claude Fable 5.2</a> and <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">Opus 5.6</a></td>
+<td><a href="https://claude.ai">Claude</a></td>
+</tr>
+<tr>
+<td><b>Google</b></td>
+<td><a href="https://deepmind.google/models/model-cards/gemini-4-carbon/">Gemini 4 Carbon</a> and <a href="https://deepmind.google/models/model-cards/gemini-4-neon/">Neon</a>, and <a href="https://deepmind.google/models/model-cards/gemini-helium/">Gemini Helium</a></td>
+<td><a href="https://gemini.google.com">Gemini</a> and Google Search</td>
+</tr>
+<tr>
+<td><b>Meta</b></td>
+<td><a href="https://about.fb.com/news/2026/10/introducing-muse-wonder-models/">Muse Wonder</a></td>
+<td><a href="https://ai.meta.com/muse/">Muse</a> and <a href="https://www.meta.ai">Meta AI</a></td>
+</tr>
+<tr>
+<td><b>xAI</b></td>
+<td><a href="https://media.x.ai/v1/website/4p7card-5eccc980.pdf">Grok 4.7</a></td>
+<td><a href="https://grok.com">Grok</a> and X</td>
+</tr>
+
+</table></div>
+<p>Each model name links to its <b>model card</b>, sometimes called a system card. That’s where a company describes how it tested the model, what it’s meant for, and where it falls short. Try reading the section on limits. Meta hasn’t published one for Muse Wonder that I could find, so that link goes to its announcement.</p>
+<p>OpenAI replaced GPT-6.2 with GPT-6.3 after <a href="https://whizi.io/resources/ai-model-timeline/">just 24 days</a>. So don’t worry about memorizing names. These ideas last longer:</p>
+<ul>
+<li><b>They do more than text.</b> Most can work with images, sound, and files, and can search the web or run code.</li>
+<li><b>They’re uneven.</b> The same model can solve a hard math problem and then miscount the items in a list. People call this the <b>jagged frontier</b>. In <a href="https://doi.org/10.1287/orsc.2025.21838">one experiment</a>, consultants did better work with AI on some tasks. On a harder one, the group using AI was 19 percentage points <i>less</i> likely to get the right answer, and nothing about the task warned them. Doing well on one job doesn’t tell you much about the next.</li>
+</ul>
+<p>The <a href="#m7-cheat">AI cheat sheet</a> has the current list, and which tools you can use for free. This book was drafted with Claude, which is on the list.</p>
+</section><section><h2>Can it make you worse at something?</h2>
+<p>It might, if it does the part you were supposed to learn. This is sometimes called <b>deskilling</b>: you stop practicing, and the skill fades. The jagged frontier makes that a bigger problem, because you need the skill to notice when the AI is wrong. Two studies are worth knowing:</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+
+<tr>
+<th>Study</th>
+<th>What happened</th>
+<th>How sure can you be?</th>
+</tr>
+
+
+<tr>
+<td><a href="https://arxiv.org/abs/2506.08872">Your Brain on ChatGPT</a>, MIT, 2025</td>
+<td>54 people wrote essays with ChatGPT, with a search engine, or with neither. The ChatGPT group showed the least connected brain activity. They also had trouble quoting what they’d just written.</td>
+<td>Be careful. It’s a small <b>preprint</b>, which means other experts hadn’t reviewed it before it came out. Only 18 people did the last session. <a href="https://arxiv.org/abs/2601.00856">Other researchers</a> have questioned its size and methods.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1073/pnas.2422633122">Generative AI without guardrails can harm learning</a>, 2025</td>
+<td>Nearly 1,000 high school students practiced math. With a regular chatbot, they did 48% better in practice, and then 17% worse on a test without it. A version that gave hints mostly avoided the drop.</td>
+<td>More sure. It was a large experiment, and it was reviewed before it was published. It’s still one school and one subject.</td>
+</tr>
+
+</table></div>
+<p>Neither one shows that AI makes people less intelligent. They do suggest that how you use it matters. Try the problem first, ask for a hint before you ask for an answer, and make sure you could explain it without the tool.</p>
+</section><section><h2>Which one is best?</h2>
+<p>Every new model comes with a chart that says it’s the best at something. Before you believe a ranking, find out what it measured. There are three common kinds:</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+
+
+<tr>
+<th>Kind</th>
+<th>How it works</th>
+<th>Where to look</th>
+<th>Keep in mind</th>
+</tr>
+
+
+<tr>
+<td><b>Independent tests</b></td>
+<td>Someone outside the company gives every model the same tasks, and scores the answers. This is called a <b>benchmark</b>.</td>
+<td><a href="https://epoch.ai/benchmarks">Epoch AI</a>, a nonprofit, and <a href="https://artificialanalysis.ai">Artificial Analysis</a>, a company that also compares speed and price</td>
+<td>Start here. Your job probably isn’t on the test.</td>
+</tr>
+<tr>
+<td><b>Popular votes</b></td>
+<td>People see two answers without the names, and pick the one they like</td>
+<td><a href="https://arena.ai/leaderboard">Arena</a></td>
+<td>It tells you what people like. An answer can be likable and wrong.</td>
+</tr>
+<tr>
+<td><b>The company’s own results</b></td>
+<td>The company tests its own model and chooses what to share</td>
+<td>Announcements and model cards</td>
+<td>Good for details. Look for someone else who got the same result.</td>
+</tr>
+
+</table></div>
+<p>Votes can be worked, too. A <a href="https://arxiv.org/abs/2504.20879">2025 study</a> found that Meta had tried 27 private versions on Arena before it released one of its models. Arena <a href="https://news.lmarena.ai/our-response">disagreed with much of the study</a>, and said any company could test that way.</p>
+<p>Independent tests aren’t perfect either. OpenAI <a href="https://epoch.ai/blog/openai-and-frontiermath">paid for a well-known math test</a> that Epoch AI built, and could see most of the questions. Epoch was criticized for not saying so sooner.</p>
+<p>Ask four questions about any ranking:</p>
+<ol>
+<li>Who ran it, and who paid for it?</li>
+<li>Were there right answers, or was it a vote?</li>
+<li>Could the model have seen the questions before?</li>
+<li>Is first place ahead by a lot, or by a hair?</li>
+</ol>
+<p>Then run your own test. Keep three questions from your work that you already know the answers to, and ask them each time a new model comes out.</p>
+</section><section><h2>Who can look inside?</h2>
+<p>Everything a model learned is stored in its <b>weights</b>, which are billions of numbers set during training. Companies handle them in two ways:</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+
+<tr>
+<th></th>
+<th>Closed weights</th>
+<th>Open weights</th>
+</tr>
+
+
+<tr>
+<td><b>How you use it</b></td>
+<td>Through the company’s app or service</td>
+<td>Download it, and run it on your own computers</td>
+</tr>
+<tr>
+<td><b>Examples</b></td>
+<td><a href="https://chatgpt.com">ChatGPT</a>, <a href="https://claude.ai">Claude</a>, and <a href="https://gemini.google.com">Gemini</a></td>
+<td><a href="https://huggingface.co/openai/gpt-oss-120b">gpt-oss</a>, <a href="https://ai.google.dev/gemma/docs/core/model_card_4">Gemma</a>, <a href="https://huggingface.co/Qwen">Qwen</a>, and <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash">DeepSeek</a></td>
+</tr>
+<tr>
+<td><b>You gain</b></td>
+<td>The strongest models, and nothing to maintain</td>
+<td>Control over where your data goes, and the freedom to adapt it</td>
+</tr>
+<tr>
+<td><b>You give up</b></td>
+<td>Some control over data, price, and changes</td>
+<td>Convenience. You need the hardware and someone to run it.</td>
+</tr>
+
+</table></div>
+<p>Open weights doesn’t always mean <b>open source</b>. You can often use the finished model without being told what it was trained on, and the license may limit what you do with it.</p>
+<p>Think about Helen. She’d like help sorting payroll questions, and she won’t let that data leave the building. An open-weight model on a computer in the office could be a good fit, even if it isn’t the smartest one available.</p>
+<div class="try" data-t="sort" data-x="{&quot;ask&quot;: &quot;Choose the best place to start.&quot;, &quot;opts&quot;: [&quot;A small, fast model&quot;, &quot;A reasoning model&quot;, &quot;An open-weight model on your own computer&quot;], &quot;items&quot;: [[&quot;Find out why a long formula gives the wrong answer for some rows&quot;, 1, &quot;It has to work through the logic one piece at a time. Test its fix on rows you already know.&quot;], [&quot;Turn a list of 40 product names into title case&quot;, 0, &quot;It’s simple, and you can see right away if it worked.&quot;], [&quot;Suggest five subject lines for an email&quot;, 0, &quot;Speed matters more here, and you’ll pick the one you like.&quot;], [&quot;Sort employee complaints that can’t leave the building&quot;, 2, &quot;Running it yourself keeps the data with you.&quot;], [&quot;Plan delivery routes for three trucks, with time windows and weight limits&quot;, 1, &quot;It has several steps and rules that affect each other. Check the plan before anyone drives it.&quot;]]}"><h3>Try it: which model would you try first?</h3><p>Choose the best place to start.</p><p><b>Choices:</b> A small, fast model, A reasoning model, An open-weight model on your own computer</p><ul><li>Find out why a long formula gives the wrong answer for some rows</li><li>Turn a list of 40 product names into title case</li><li>Suggest five subject lines for an email</li><li>Sort employee complaints that can’t leave the building</li><li>Plan delivery routes for three trucks, with time windows and weight limits</li></ul></div>
+</section><section><h2>How do you ask well?</h2>
+<p><b>Prompt engineering</b> is a big name for a simple skill: saying clearly what you want. Nadia typed “summarize our orders.” Here’s what was missing:</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+
+<tr>
+<th>Step</th>
+<th>What it means</th>
+<th>Nadia’s version</th>
+</tr>
+
+
+<tr>
+<td><b>Task</b></td>
+<td>Say what you want done</td>
+<td>“Write a three-sentence summary of first quarter sales.”</td>
+</tr>
+<tr>
+<td><b>Context</b></td>
+<td>Say who it’s for, and why</td>
+<td>“It’s for the investors. They want to know which product sold the most.”</td>
+</tr>
+<tr>
+<td><b>References</b></td>
+<td>Give it the facts, or an example to follow</td>
+<td>“Use only the order table I pasted below.”</td>
+</tr>
+<tr>
+<td><b>Evaluate</b></td>
+<td>Check what comes back</td>
+<td>Does it match the orders?</td>
+</tr>
+<tr>
+<td><b>Iterate</b></td>
+<td>Ask for changes</td>
+<td>“Add each product’s total, and leave out the adjectives.”</td>
+</tr>
+
+</table></div>
+<p>These steps come from Google’s Prompting Essentials course. People also talk about <b>context engineering</b>, which is choosing what the model gets to see. The right table usually helps more than a clever sentence.</p>
+<p>Two habits make the biggest difference:</p>
+<ul>
+<li><b>Ask it to ask you.</b> “What do you need to know before you start?”</li>
+<li><b>Stay in the same chat.</b> Tell it what to change, and it keeps what you’ve already given it.</li>
+</ul>
+<div class="card now"><h3>Prompt to try <span>from the <a href="#m7-cheat">AI cheat sheet</a></span></h3><blockquote style="background:var(--paper);margin:8px 0"><p>“You’re a patient Excel tutor. Help me find the mistake in this formula. Ask me one question at a time, and don’t give me the answer right away.”</p></blockquote><p>It has a role, a task, and a limit. Try it the next time you’re stuck.</p></div>
+</section><section><h2>Why does it make things up?</h2>
+<p>When it doesn’t have the facts, it can still produce a likely-sounding sentence. People call this a <b>hallucination</b>. It doesn’t come with a warning, and it can be just as fluent as everything else. A better prompt makes this less likely. It doesn’t make it impossible.</p>
+<p>Two things help. Give it the facts to work from, and tell it that “I’m not sure” is an acceptable answer.</p>
+</section><section><h2>So how would you check Nadia’s summary?</h2>
+<p>You have the orders in a database. Here are three ways to check:</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+<tr>
+<th>You could…</th>
+<th>How good is it?</th>
+</tr>
+
+
+<tr>
+<td>Ask the AI, “Are you sure?”</td>
+<td><b>Weak.</b> It’s checking itself. It may defend a wrong answer, or drop a right one.</td>
+</tr>
+<tr>
+<td>Write the SQL yourself</td>
+<td><b>Strong.</b> The answer comes from the real orders, and you know what you asked.</td>
+</tr>
+<tr>
+<td>Ask AI to write the SQL, then read it and run it</td>
+<td><b>Strong, if you can read it.</b> The answer still comes from the real orders, but the question might be wrong.</td>
+</tr>
+
+</table></div>
+<p>The third way is how a lot of people work now. Notice what changed: you’re not asking AI for the <i>answer</i>. You’re asking for a <i>method</i> you can check.</p>
+<p>There’s a catch. A wrong query can run perfectly and give you a tidy table. That’s why you learned to read SQL first.</p>
+<div class="try" data-t="sql" data-x="{&quot;ask&quot;: &quot;You ask an AI tool to write a query that totals first quarter sales by product, so you can check Nadia’s summary. The quarter runs from January through March. Run what it wrote, read it closely, and fix what’s wrong.&quot;, &quot;start&quot;: &quot;SELECT Product, SUM(Total) AS Sales\nFROM Orders\nWHERE OrderDate &gt;= &#x27;2027-02-01&#x27;\nGROUP BY Product\nORDER BY Sales DESC;&quot;, &quot;want&quot;: &quot;SELECT Product, SUM(Total) AS Sales\nFROM Orders\nWHERE OrderDate &gt;= &#x27;2027-01-01&#x27;\nGROUP BY Product\nORDER BY Sales DESC;&quot;, &quot;db&quot;: &quot;orders&quot;, &quot;ord&quot;: 1, &quot;why&quot;: &quot;The AI’s query ran without an error, but it left out January. Now you can see the problem with Nadia’s summary too: the $3,380 is real, but it belongs to kettle chips.&quot;, &quot;next&quot;: &quot;It looks fine, doesn’t it? Now read the `WHERE` line. When does the quarter start?&quot;, &quot;hint&quot;: &quot;The first quarter starts on January 1, so the date should be `&#x27;2027-01-01&#x27;`.&quot;}"><h3>Try it: check the AI’s query</h3><p>You ask an AI tool to write a query that totals first quarter sales by product, so you can check Nadia’s summary. The quarter runs from January through March. Run what it wrote, read it closely, and fix what’s wrong.</p><pre>SELECT Product, SUM(Total) AS Sales
+FROM Orders
+WHERE OrderDate &gt;= '2027-02-01'
+GROUP BY Product
+ORDER BY Sales DESC;</pre></div>
+<p>Before you trust any query, yours or an AI tool’s, ask three things:</p>
+<ol>
+<li><b>Does it use the right rows?</b> Read the WHERE line, and count what comes back.</li>
+<li><b>Does it do the right math?</b> Look at what’s being added up, and how it’s grouped.</li>
+<li><b>Does one piece match?</b> Add up one product by hand.</li>
+</ol>
+</section><section><h2>What should you check?</h2>
+<p>Nadia had a database. Most of the time you won’t, so you need checks that work on anything: a memo, a plan, a summary, or a slide. Here are five. Several examples are based on past student projects, with the details changed.</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+
+<tr>
+<th>Ask</th>
+<th>What it can look like</th>
+<th>Why it matters</th>
+</tr>
+
+
+<tr>
+<td><b>Is it true?</b></td>
+<td>A handout says training cuts phishing clicks by 72%. You look for the study, and you can’t find one.</td>
+<td>A precise number is easy to believe. Once you share it, it’s your claim.</td>
+</tr>
+<tr>
+<td><b>Is it current?</b></td>
+<td>It recommends changing passwords every 90 days, which used to be the advice.</td>
+<td>A model learned from years of text, including rules that have changed since.</td>
+</tr>
+<tr>
+<td><b>Does the math hold up?</b></td>
+<td>It says a stock lost 75% of its value overnight. The company had split each share into four.</td>
+<td>The arithmetic was right, and the conclusion was wrong. Asking for each step is how you’d catch it.</td>
+</tr>
+<tr>
+<td><b>Where did that come from?</b></td>
+<td>A one-hour training plan gives passwords 10 minutes. Why 10? Is it from research, a common habit, or a guess?</td>
+<td>If you can’t say why, you can’t defend it when your manager asks.</td>
+</tr>
+<tr>
+<td><b>What’s missing?</b></td>
+<td>A plan for a food truck covers the menu and prices. It never mentions a health permit.</td>
+<td>You can check every sentence and still miss what isn’t there. This is where knowing the topic helps most.</td>
+</tr>
+
+</table></div>
+<p><b>Write down what you find.</b> Next to each claim, note how you checked it and whether it’s correct, out of date, wrong, or something you can’t confirm. If you can’t confirm it, leave it out or say so. That short log is what lets someone else trust your work.</p>
+<p><b>Know when to stop.</b> You can’t check everything. Start with the numbers, the names, and anything someone would act on.</p>
+<div class="try" data-t="sort" data-x="{&quot;ask&quot;: &quot;Nadia wants to know if an AI answer is right. How much would each of these tell her?&quot;, &quot;opts&quot;: [&quot;Strong check&quot;, &quot;Weak check&quot;], &quot;items&quot;: [[&quot;Notice that it sounds professional&quot;, 1, &quot;Everything it writes sounds professional, including the mistakes.&quot;], [&quot;Ask a different AI tool, and see if they agree&quot;, 1, &quot;It can point you to something worth checking, but both can be wrong in the same way.&quot;], [&quot;Recalculate one total from the original orders&quot;, 0, &quot;One number that matches real data tells you a lot.&quot;], [&quot;Show it to someone who does this job&quot;, 0, &quot;An expert often notices what’s missing, which is hard to see on your own.&quot;], [&quot;Ask the same chat, “Are you sure?”&quot;, 1, &quot;It’s the same source, answering again.&quot;], [&quot;Open the report it cited, and find the number&quot;, 0, &quot;You went to the source. If the number isn’t there, you’ve found a problem.&quot;]]}"><h3>Try it: is that a real check?</h3><p>Nadia wants to know if an AI answer is right. How much would each of these tell her?</p><p><b>Choices:</b> Strong check, Weak check</p><ul><li>Notice that it sounds professional</li><li>Ask a different AI tool, and see if they agree</li><li>Recalculate one total from the original orders</li><li>Show it to someone who does this job</li><li>Ask the same chat, “Are you sure?”</li><li>Open the report it cited, and find the number</li></ul></div>
+<p>You’ll do this for real in the <a href="#m7-independent">independent project</a>.</p>
+</section><section><h2>How you’ll use this</h2>
+<p>Language models are most useful when you can tell whether the answer is good. If you know the topic, one can save you hours. If you don’t, you may not notice the problem.</p>
+<div class=scroll><table class=t>
+
+
+
+
+
+<tr>
+<th>A good fit</th>
+<th>Be careful</th>
+</tr>
+
+
+<tr>
+<td>Explaining a formula or a query you’re looking at</td>
+<td>Facts, dates, and quotes you haven’t checked</td>
+</tr>
+<tr>
+<td>Quizzing you before an exam</td>
+<td>Math it does in its head, without a formula or code</td>
+</tr>
+<tr>
+<td>Finding the confusing part of something you wrote</td>
+<td>Anything with private information in it</td>
+</tr>
+<tr>
+<td>Suggesting ten ideas so you can choose one</td>
+<td>A topic you don’t know well enough to judge</td>
+</tr>
+
+</table></div>
+</section><section><h2>Back to Nadia’s summary</h2>
+<p>Marcus is still holding that paragraph. Here’s what Nadia could send him now:</p>
+<blockquote>
+<p>Kettle chips were our top seller in the first quarter, with $3,380 in sales. Granola bars were second, with $1,710, and maple popcorn brought in $270. I checked these against the order database.</p>
+</blockquote>
+<p>It’s shorter and less exciting, and he can read it to the investors without worrying. Notice the last sentence. Saying how you checked tells people why they can trust it.</p>
+<div class="card"><h3>Now you try: choose one</h3><ul><li><b>Explain it.</b> Tell Marcus why the first summary sounded right, even though it was wrong.</li><li><b>Decide.</b> Nadia has ten minutes before the meeting. Which one check should she do, and why?</li><li><b>Make something.</b> Rewrite one of your own prompts with the five steps. Compare the two answers.</li></ul></div>
+</section><section><h2>Check your understanding</h2><ol><li>Why is “write me a query to check this” better than “are you sure this is right?”</li><li>A clinic wants AI to help sort patient messages, and the messages can’t leave its own computers. What kind of model would you look into?</li><li>An AI tool gives you a quote and a link. What should you do?</li></ol><div class=card><h3>Answers</h3><ol><li>The query gets its answer from the real data, and you can read it. Asking “are you sure?” only gets you more text from the same source.</li><li>An open-weight model, run on the clinic’s own equipment. It would still need testing, and someone to maintain it.</li><li>Open the link, and make sure the quote is there and says what the tool claims.</li></ol></div></section><section><h2>Go to the source</h2><ul><li><a href="https://doi.org/10.1287/orsc.2025.21838">Dell’Acqua and others, 2026: the jagged frontier</a>. An experiment with consultants, in Organization Science.</li><li><a href="https://arxiv.org/abs/2506.08872">Kosmyna and others, 2025: your brain on ChatGPT</a>. A small MIT study of writing with AI. It’s a preprint, so read it with care.</li><li><a href="https://doi.org/10.1073/pnas.2422633122">Bastani and others, 2025: AI and learning math</a>. What happened to test scores when students practiced with a chatbot.</li><li><a href="https://doi.org/10.1145/3287560.3287596">Mitchell and others, 2019: model cards</a>. The idea behind the model cards you’ll see for AI models.</li><li><a href="https://epoch.ai/benchmarks">Epoch AI: benchmarking hub</a>. Independent test results for AI models, from a nonprofit.</li><li><a href="https://arxiv.org/abs/2504.20879">Singh and others, 2025: the leaderboard illusion</a>. How a popular vote on AI models can be worked. Arena disagreed with much of it.</li></ul></section>

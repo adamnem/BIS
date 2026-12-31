@@ -1,0 +1,82 @@
+<section><h2>What this topic covers</h2><p>Dates and text look simple until you try to do math with one or clean up the other. This topic covers both.</p></section><section class=card><h3>After this topic, you can</h3><ul><li>Calculate days, workdays, and due dates</li><li>Combine and format text with TEXTJOIN, CONCAT, and TEXT</li></ul></section><section><h2>The case: when does it ship?</h2>
+<p>An order came in on Monday, March 1, 2027. The customer needs it by Friday, March 19. Luis needs ten workdays to get it ready. Then Nadia needs a sentence to send the customer.</p>
+<div class="xl scroll"><table><tr><th></th><th>A</th><th>B</th></tr><tr class=h><th>1</th><td class=" ">Order</td><td class=" ">NP106</td></tr><tr><th>2</th><td class=" ">Ordered</td><td class=" ">March 1, 2027</td></tr><tr><th>3</th><td class=" ">Needed by</td><td class=" ">March 19, 2027</td></tr><tr><th>4</th><td class=" ">Ready to ship</td><td class=" "></td></tr></table></div>
+<p><b>Your questions:</b> is there enough time, and what should Nadia send?</p>
+</section><section><h2>Part 1: Dates are numbers</h2>
+<p>Excel stores a date as the number of days since the start of 1900, and formats it to look like a date. That’s why you can subtract one from another. If a date ever shows up as something like 46447, it isn’t broken. Change the format back to a date.</p><figure class="wtc"><figcaption><span>Where to click:</span> <b>Home</b> tab, <b>Number</b> group, <b>the box at the top</b></figcaption><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 162" role="img" aria-label="The Home tab, with the Number group picked out, and the box at the top circled"><rect x="1" y="1" width="342" height="160" fill="#FFFFFF" stroke="#A9B0B5" stroke-width="1.5" rx="6"/><text x="13" y="20" text-anchor="start" font-family="Body" font-size="12.5" font-weight="bold" fill="#14213D">Home</text><rect x="13" y="26" width="36" height="3" fill="#17653A"/><text x="65.8594" y="20" text-anchor="start" font-family="Body" font-size="12.5" font-weight="normal" fill="#4E585E">Insert</text><text x="116.477" y="20" text-anchor="start" font-family="Body" font-size="12.5" font-weight="normal" fill="#4E585E">Formulas</text><text x="187.742" y="20" text-anchor="start" font-family="Body" font-size="12.5" font-weight="normal" fill="#4E585E">Data</text><path d="M1 30h342" stroke="#D9DCDE"/><text x="11" y="48" text-anchor="start" font-family="Body" font-size="10.6" font-weight="normal" fill="#4E585E">Clipboard</text><text x="69.5311" y="48" text-anchor="start" font-family="Body" font-size="10.6" font-weight="normal" fill="#4E585E">Font</text><text x="101.41" y="48" text-anchor="start" font-family="Body" font-size="10.6" font-weight="normal" fill="#4E585E">Alignment</text><rect x="161.77" y="35" width="53.6646" height="18" fill="#DFF0E5" stroke="#17653A" stroke-width="1.5" rx="4"/><text x="188.602" y="48" text-anchor="middle" font-family="Body" font-size="10.6" font-weight="bold" fill="#14213D">Number</text><text x="223.388" y="48" text-anchor="start" font-family="Body" font-size="10.6" font-weight="normal" fill="#4E585E">Styles</text><text x="264.167" y="48" text-anchor="start" font-family="Body" font-size="10.6" font-weight="normal" fill="#4E585E">Cells</text><text x="298.772" y="48" text-anchor="start" font-family="Body" font-size="10.6" font-weight="normal" fill="#4E585E">Editing</text><rect x="22" y="62" width="300" height="26" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" rx="4"/><text x="32" y="80" text-anchor="start" font-family="Body" font-size="14" font-weight="bold" fill="#14213D">General</text><path d="M302 72.5h10l-5 6.5z" fill="#14213D"/><rect x="18" y="58" width="308" height="34" fill="none" stroke="#17653A" stroke-width="3" rx="6"/><text x="52" y="118" text-anchor="middle" font-family="Body" font-size="18" font-weight="bold" fill="#14213D">$</text><text x="52" y="138" text-anchor="middle" font-family="Body" font-size="11.5" font-weight="normal" fill="#14213D">Dollar</text><text x="52" y="152" text-anchor="middle" font-family="Body" font-size="11.5" font-weight="normal" fill="#14213D">sign</text><text x="112" y="118" text-anchor="middle" font-family="Body" font-size="17" font-weight="bold" fill="#14213D">%</text><text x="112" y="138" text-anchor="middle" font-family="Body" font-size="11.5" font-weight="normal" fill="#14213D">Percent</text><text x="112" y="152" text-anchor="middle" font-family="Body" font-size="11.5" font-weight="normal" fill="#14213D"></text><text x="172" y="115" text-anchor="middle" font-family="Body" font-size="26" font-weight="bold" fill="#14213D">,</text><text x="172" y="138" text-anchor="middle" font-family="Body" font-size="11.5" font-weight="normal" fill="#14213D">Commas</text><text x="172" y="152" text-anchor="middle" font-family="Body" font-size="11.5" font-weight="normal" fill="#14213D"></text><text x="219" y="109" text-anchor="start" font-family="Body" font-size="10.5" font-weight="bold" fill="#14213D">.0</text><text x="227" y="121" text-anchor="start" font-family="Body" font-size="10.5" font-weight="bold" fill="#14213D">.00</text><path d="M218.0 117.5h6m-6 0l2.6 -2.4m-2.6 2.4l2.6 2.4" fill="none" stroke="#17653A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="232" y="138" text-anchor="middle" font-family="Body" font-size="11.5" font-weight="normal" fill="#14213D">More</text><text x="232" y="152" text-anchor="middle" font-family="Body" font-size="11.5" font-weight="normal" fill="#14213D">decimals</text><text x="283" y="109" text-anchor="start" font-family="Body" font-size="10.5" font-weight="bold" fill="#14213D">.00</text><text x="289" y="121" text-anchor="start" font-family="Body" font-size="10.5" font-weight="bold" fill="#14213D">.0</text><path d="M279.0 117.5h7m0 0l-2.6 -2.4m2.6 2.4l-2.6 2.4" fill="none" stroke="#17653A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="292" y="138" text-anchor="middle" font-family="Body" font-size="11.5" font-weight="normal" fill="#14213D">Fewer</text><text x="292" y="152" text-anchor="middle" font-family="Body" font-size="11.5" font-weight="normal" fill="#14213D">decimals</text></svg></figure>
+<div class=scroll><table class=t>
+
+<tr>
+<th>You need</th>
+<th>Formula</th>
+<th>Result</th>
+</tr>
+
+
+<tr>
+<td>Days between</td>
+<td><code>=DAYS(B3,B2)</code></td>
+<td>18</td>
+</tr>
+<tr>
+<td>Workdays, counting both dates</td>
+<td><code>=NETWORKDAYS(B2,B3)</code></td>
+<td>15</td>
+</tr>
+<tr>
+<td>The date ten workdays later</td>
+<td><code>=WORKDAY(B2,10)</code></td>
+<td>March 15, 2027</td>
+</tr>
+<tr>
+<td>The same day next month</td>
+<td><code>=EDATE(B2,1)</code></td>
+<td>April 1, 2027</td>
+</tr>
+<tr>
+<td>Today’s date</td>
+<td><code>=TODAY()</code></td>
+<td>Changes every day</td>
+</tr>
+
+</table></div>
+<p>Luis can finish on March 15, so there’s room.</p>
+<p><b>Watch for this:</b> DAYS puts the <i>end</i> date first. NETWORKDAYS puts the <i>start</i> date first. If you get a negative number from DAYS, swap them.</p>
+<p>NETWORKDAYS and WORKDAY skip weekends. They don’t know about holidays unless you give them a list.</p>
+<div class="try" data-t="sort" data-x="{&quot;ask&quot;: &quot;What would you use for each question?&quot;, &quot;opts&quot;: [&quot;DAYS&quot;, &quot;NETWORKDAYS&quot;, &quot;WORKDAY&quot;, &quot;EDATE&quot;], &quot;items&quot;: [[&quot;How long has this invoice been unpaid?&quot;, 0, &quot;It counts every day, weekends too.&quot;], [&quot;If we need eight workdays, when will it be done?&quot;, 2, &quot;It starts at a date and counts forward.&quot;], [&quot;The lease renews on the same day in six months. When is that?&quot;, 3, &quot;It moves ahead by whole months.&quot;], [&quot;How many days will the crew work on this order?&quot;, 1, &quot;It counts workdays between two dates, including both.&quot;]]}"><h3>Try it: which date function?</h3><p>What would you use for each question?</p><p><b>Choices:</b> DAYS, NETWORKDAYS, WORKDAY, EDATE</p><ul><li>How long has this invoice been unpaid?</li><li>If we need eight workdays, when will it be done?</li><li>The lease renews on the same day in six months. When is that?</li><li>How many days will the crew work on this order?</li></ul></div>
+</section><section><h2>Part 2: Putting text together</h2>
+<p>The <code>&amp;</code> sign joins text: <code>="Order "&amp;B1</code> gives you Order NP106. For longer jobs, there are functions:</p>
+<ul>
+<li><b>CONCAT</b> joins everything you give it, with nothing in between.</li>
+<li><b>TEXTJOIN</b> adds something between each piece, and can skip blanks. <code>=TEXTJOIN(", ",TRUE,B2:B6)</code> puts a whole column of names into one cell.</li>
+<li><b>TEXT</b> decides how a number or date looks inside a sentence.</li>
+</ul>
+<p>That last one matters. Join a date to text without it, and you get “Your order ships 46461.”</p>
+<p><b>Nadia’s message:</b> <code>="Your order ships "&amp;TEXT(B4,"mmmm d")&amp;"."</code> gives you “Your order ships March 15.”</p>
+<div class="try" data-t="xl" data-x="{&quot;ask&quot;: &quot;Write a formula in D2 that joins the company, city, and state, with a comma and a space between each. Skip anything that’s blank.&quot;, &quot;grid&quot;: {&quot;cols&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;], &quot;rows&quot;: [[&quot;Company&quot;, &quot;City&quot;, &quot;State&quot;, &quot;Label&quot;], [&quot;Harper Gym&quot;, &quot;Mansfield&quot;, &quot;CT&quot;, &quot;&quot;], [&quot;Valley Travel&quot;, &quot;&quot;, &quot;CT&quot;, &quot;&quot;]]}, &quot;target&quot;: &quot;D2&quot;, &quot;ref&quot;: &quot;=TEXTJOIN(\&quot;, \&quot;,TRUE,A2:C2)&quot;, &quot;copy&quot;: [3], &quot;alts&quot;: [{&quot;B2&quot;: &quot;Willimantic&quot;}], &quot;copyMsg&quot;: &quot;It works for Harper Gym, but Valley Travel has no city, so there’s an extra comma. TEXTJOIN can skip blanks.&quot;, &quot;hint&quot;: &quot;The pattern is `=TEXTJOIN(\&quot;what goes between\&quot;, TRUE, the cells)`.&quot;, &quot;why&quot;: &quot;TRUE tells it to skip blanks, so Valley Travel’s label comes out clean too.&quot;}"><h3>Try it: one line for the label</h3><p>Write a formula in D2 that joins the company, city, and state, with a comma and a space between each. Skip anything that’s blank.</p><div class="xl scroll"><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr class=h><th>1</th><td>Company</td><td>City</td><td>State</td><td>Label</td></tr><tr><th>2</th><td>Harper Gym</td><td>Mansfield</td><td>PA</td><td class=act></td></tr><tr><th>3</th><td>Valley Travel</td><td></td><td>PA</td><td></td></tr></table></div></div>
+</section><section><h2>Part 3: Cleaning it up</h2>
+<p>Text from other systems is often messy:</p>
+<div class=scroll><table class=t>
+
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+
+
+<tr>
+<td>TRIM</td>
+<td>Removes extra spaces, a common reason lookups fail</td>
+</tr>
+<tr>
+<td>PROPER</td>
+<td>Changes WILLIMANTIC to Willimantic</td>
+</tr>
+<tr>
+<td><code>UPPER</code> and <code>LOWER</code></td>
+<td>Change everything to capitals or small letters</td>
+</tr>
+
+</table></div>
+<p>PROPER isn’t perfect. It turns McDonald into Mcdonald, so look over the results.</p>
+</section><section><h2>Check your understanding</h2><ol><li>A lookup can’t find “Owen,” but you can see him in the list. Which function might help?</li><li>Why does your sentence say “Your order ships 46461”?</li></ol><div class=card><h3>Answers</h3><ol><li>TRIM. There may be an extra space before or after his name.</li><li>Dates are stored as numbers. Use TEXT to show it as a date.</li></ol></div></section>

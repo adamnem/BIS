@@ -1,0 +1,202 @@
+{
+ "book": "Business Information Systems: An Open Approach",
+ "purpose": "What gets reset in this book, how often, and where it appears. A person reviews every change before it is published.",
+ "items": [
+  {
+   "id": "models",
+   "what": "The newest AI models, and their model cards",
+   "where_in_book": "Topic 7.3, AI cheat sheet, 7.3 slides",
+   "check_at": [
+    "https://deploymentsafety.openai.com/",
+    "https://www.anthropic.com/system-cards",
+    "https://deepmind.google/models/model-cards/",
+    "https://ai.meta.com/research/",
+    "https://docs.x.ai/docs/models"
+   ],
+   "how_often": "Every semester, and at midterm",
+   "last_checked": "2026-12-28"
+  },
+  {
+   "id": "rankings",
+   "what": "AI model rankings and tests",
+   "where_in_book": "Topic 7.3, AI cheat sheet, 7.3 slides",
+   "check_at": [
+    "https://epoch.ai/benchmarks",
+    "https://artificialanalysis.ai",
+    "https://arena.ai/leaderboard"
+   ],
+   "how_often": "Every semester",
+   "last_checked": "2026-12-28"
+  },
+  {
+   "id": "agents",
+   "what": "AI agents and app builders: names, prices, and age limits",
+   "where_in_book": "Topic 7.4, Module 7 independent project",
+   "check_at": [
+    "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+    "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+    "https://ai.meta.com/muse/",
+    "https://gemini.google/us/release-notes/?hl=en",
+    "https://manus.im/",
+    "https://lovable.dev/",
+    "https://replit.com/"
+   ],
+   "how_often": "Every semester, and at midterm",
+   "last_checked": "2026-12-28"
+  },
+  {
+   "id": "uconn-ai",
+   "what": "AI tools UConn provides, and how student data is handled",
+   "where_in_book": "AI cheat sheet, Module 7 independent project",
+   "check_at": [
+    "https://copilot.microsoft.com"
+   ],
+   "how_often": "Every semester",
+   "last_checked": null
+  },
+  {
+   "id": "aiindex",
+   "what": "Stanford AI Index figures",
+   "where_in_book": "Topics 7.1 and 7.5",
+   "check_at": [
+    "https://hai.stanford.edu/ai-index"
+   ],
+   "how_often": "Once a year, when the new report comes out",
+   "last_checked": "2026-12-28"
+  },
+  {
+   "id": "breach",
+   "what": "Cybercrime and data breach numbers",
+   "where_in_book": "Topic 6.3",
+   "check_at": [
+    "https://www.ic3.gov/AnnualReport/Reports",
+    "https://www.verizon.com/business/resources/reports/dbir/"
+   ],
+   "how_often": "Once a year. The FBI’s report usually comes out in the spring",
+   "last_checked": "2026-12-28"
+  },
+  {
+   "id": "nist",
+   "what": "Security and AI standards",
+   "where_in_book": "Topics 6.2, 6.4, 6.5, and 7.5, and the Module 6 and 7 cases",
+   "check_at": [
+    "https://www.nist.gov/cyberframework",
+    "https://pages.nist.gov/800-63-4/",
+    "https://www.nist.gov/itl/ai-risk-management-framework",
+    "https://csrc.nist.gov/projects/post-quantum-cryptography"
+   ],
+   "how_often": "Every semester",
+   "last_checked": "2026-12-28"
+  },
+  {
+   "id": "aisec",
+   "what": "AI in attacks and defense",
+   "where_in_book": "Topic 6.6, Module 6 projects",
+   "check_at": [
+    "https://cloud.google.com/blog/topics/threat-intelligence",
+    "https://cyber.gc.ca/en/guidance/careful-adoption-agentic-ai",
+    "https://genai.owasp.org/",
+    "https://www.anthropic.com/glasswing",
+    "https://www.longtermresilience.org/rogue-agents-2026/"
+   ],
+   "how_often": "Every semester, and at midterm",
+   "last_checked": "2026-12-28"
+  },
+  {
+   "id": "cisa",
+   "what": "CISA’s steps for staying safe online",
+   "where_in_book": "Topic 6.4",
+   "check_at": [
+    "https://www.cisa.gov/secure-our-world"
+   ],
+   "how_often": "Once a year, in October",
+   "last_checked": "2026-12-28"
+  },
+  {
+   "id": "privacy",
+   "what": "Privacy law in Connecticut",
+   "where_in_book": "Topic 6.5",
+   "check_at": [
+    "https://ctsbdc.uconn.edu/?p=9380"
+   ],
+   "how_often": "Every semester",
+   "last_checked": null
+  },
+  {
+   "id": "excel",
+   "what": "Excel menus, new functions, and Copilot features",
+   "where_in_book": "Excel 1 to 3, cheat sheets, drawn steps",
+   "check_at": [
+    "https://support.microsoft.com/excel"
+   ],
+   "how_often": "Every semester",
+   "last_checked": null
+  },
+  {
+   "id": "tools",
+   "what": "Teachable Machine, Kaggle photo sets, and DB Browser",
+   "where_in_book": "Module 4, 5, and 7 projects",
+   "check_at": [
+    "https://teachablemachine.withgoogle.com/",
+    "https://sqlitebrowser.org/"
+   ],
+   "how_often": "Every semester",
+   "last_checked": null
+  },
+  {
+   "id": "cases",
+   "what": "Company boxes and case applications",
+   "where_in_book": "Topics 4.4, 5.2, 6.3, 6.4, 7.2, 7.4, 7.5, and the four cases",
+   "check_at": [],
+   "how_often": "Every semester",
+   "last_checked": "2026-12-28"
+  },
+  {
+   "id": "policy",
+   "what": "AI safety bills, state laws, and chip export rules",
+   "where_in_book": "Topic 7.6 and its slides",
+   "check_at": [
+    "https://www.congress.gov",
+    "https://www.nist.gov/caisi",
+    "https://metr.org",
+    "https://www.bis.gov"
+   ],
+   "how_often": "Every semester, and at midterm",
+   "last_checked": "2026-12-28"
+  },
+  {
+   "id": "programs",
+   "what": "UConn minors, majors, and requirements",
+   "where_in_book": "Careers and UConn programs",
+   "check_at": [
+    "https://catalog.uconn.edu/"
+   ],
+   "how_often": "Once a year, when the new catalog comes out",
+   "last_checked": null
+  },
+  {
+   "id": "links",
+   "what": "Every outside link, and the license notes",
+   "where_in_book": "The whole book",
+   "check_at": [],
+   "how_often": "Every semester",
+   "last_checked": null
+  },
+  {
+   "id": "access",
+   "what": "Accessibility: screen reader, keyboard, zoom, dark mode, and PDFs",
+   "where_in_book": "The whole book",
+   "check_at": [],
+   "how_often": "Every semester, and after any design change",
+   "last_checked": null
+  },
+  {
+   "id": "students",
+   "what": "What students asked, missed, or got stuck on",
+   "where_in_book": "The whole book",
+   "check_at": [],
+   "how_often": "At the end of every semester",
+   "last_checked": null
+  }
+ ]
+}

@@ -2,6 +2,7 @@
    Nothing loads from YouTube until someone chooses Play. Where a player can't run (the Claude copy), the button is a link. */
 const Video=(()=>{
   const VIDEOS={
+    "how-it-works":["WuCu7ew6_50","Getting started","18:19","An introduction to the course and this book."],
     "1-0-reading":["hAVP48Cnjec","Introduction to Excel 1","1:08","A quick look at what this module covers."],
     "1-1-reading":["wdi-TVlc3i4","Getting around Excel","6:18"],
     "1-2-reading":["wKvQhFbj3w8","Formulas and functions","5:10"],

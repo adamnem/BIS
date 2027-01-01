@@ -17,7 +17,9 @@ const Video=(()=>{
   /* the Videos page is built from the list above, so a new video shows up there too */
   const GROUPS=[["Getting started",k=>k==="how-it-works"],...[1,2,3].map(n=>["Excel "+n,k=>k.startsWith(n+"-")||k.startsWith("excel"+n)||k.startsWith("s-"+n+"-")]),["Databases 4",k=>/^(m4|db1|s-4)-/.test(k)],["Databases 5",k=>/^(m5|db2|s-5)-/.test(k)],["Internet and Cybersecurity 6",k=>/^(m6|s-6)-/.test(k)],["AI 7",k=>/^(m7|s-7)-/.test(k)]];
   const page=k=>/^\d-\d-/.test(k)?"t-"+k:k;
-  const index=box=>{box.innerHTML=GROUPS.map(([t,has])=>{const L=Object.keys(VIDEOS).filter(has);return L.length?`<h2>${t}</h2><ul>${L.map(k=>{const[,title,len]=VIDEOS[k];return`<li><a href="${url(k)}" target="_blank" rel="noopener">${title}</a>, ${len}. <a href="#${page(k)}" aria-label="Go to the page for ${title}">Go to the page</a></li>`}).join("")}</ul>`:""}).join("")};
+  /* #videos-excel-1 (or -databases-4, -ai-7 and so on) shows that module's videos alone */
+  const slug=t=>t.toLowerCase().replace(/ /g,"-");
+  const index=box=>{const want=location.hash.slice(8),one=GROUPS.filter(([t])=>slug(t)===want);box.innerHTML=(one.length?one:GROUPS).map(([t,has])=>{const L=Object.keys(VIDEOS).filter(has);return L.length?`<h2>${t}</h2><ul>${L.map(k=>{const[,title,len]=VIDEOS[k];return`<li><a href="${url(k)}" target="_blank" rel="noopener">${title}</a>, ${len}. <a href="#${page(k)}" aria-label="Go to the page for ${title}">Go to the page</a></li>`}).join("")}</ul>`:one.length?`<h2>${t}</h2><p>No videos for this module yet.</p>`:""}).join("")+(one.length?`<p><a href="#videos">See all the videos</a></p>`:"")};
   const live=(el,n)=>{
     if(n==="videos"){const b=el.querySelector("#vidx");if(b)index(b);return}
     const v=VIDEOS[n];if(!v)return;const[id,title,len,about]=v,inClaude=!!window.claude;

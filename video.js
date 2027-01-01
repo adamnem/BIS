@@ -14,7 +14,12 @@ const Video=(()=>{
   const url=n=>VIDEOS[n]?"https://www.youtube.com/watch?v="+VIDEOS[n][0]:"";
   const spoken=t=>{const[m,s]=t.split(":").map(Number);return`${m} minute${m===1?"":"s"} ${s} second${s===1?"":"s"}`};
   const TRI='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>';
+  /* the Videos page is built from the list above, so a new video shows up there too */
+  const GROUPS=[["Getting started",k=>k==="how-it-works"],...[1,2,3].map(n=>["Excel "+n,k=>k.startsWith(n+"-")||k.startsWith("excel"+n)||k.startsWith("s-"+n+"-")]),["Databases 4",k=>/^(m4|db1|s-4)-/.test(k)],["Databases 5",k=>/^(m5|db2|s-5)-/.test(k)],["Internet and Cybersecurity 6",k=>/^(m6|s-6)-/.test(k)],["AI 7",k=>/^(m7|s-7)-/.test(k)]];
+  const page=k=>/^\d-\d-/.test(k)?"t-"+k:k;
+  const index=box=>{box.innerHTML=GROUPS.map(([t,has])=>{const L=Object.keys(VIDEOS).filter(has);return L.length?`<h2>${t}</h2><ul>${L.map(k=>{const[,title,len]=VIDEOS[k];return`<li><a href="${url(k)}" target="_blank" rel="noopener">${title}</a>, ${len}. <a href="#${page(k)}" aria-label="Go to the page for ${title}">Go to the page</a></li>`}).join("")}</ul>`:""}).join("")};
   const live=(el,n)=>{
+    if(n==="videos"){const b=el.querySelector("#vidx");if(b)index(b);return}
     const v=VIDEOS[n];if(!v)return;const[id,title,len,about]=v,inClaude=!!window.claude;
     const box=document.createElement("aside");box.className="vid";box.setAttribute("aria-label","Optional video");
     const name=`${title}, ${spoken(len)}`;

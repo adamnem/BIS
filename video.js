@@ -30,6 +30,7 @@ const Video=(()=>{
 .vx-list{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:6px}.vx-list li{margin:0}
 .vx-card{display:grid;grid-template-columns:26px 128px 1fr auto;gap:12px;align-items:center;width:100%;background:none;border:2px solid transparent;border-radius:12px;padding:6px 10px 6px 6px;text-align:left;cursor:pointer;color:inherit;font:inherit}.vx-card:hover{border-color:#8FA6DC}.vx-card[aria-current=true]{border-color:currentColor}
 .vx-num{text-align:center;font-weight:700}.vx-thumb{display:block;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden}.vx-thumb img{display:block;width:100%;height:100%;object-fit:cover}.vx-thumb .vx-art{padding:8%}.vx-thumb .vx-art b{font-size:17cqw}.vx-name{font-weight:700;line-height:1.3}.vx-len{font-size:14px}
+.dark .vx-mods a[aria-current=true],.dark .vx-next{background:#E6EAF2;border-color:#E6EAF2;color:#14213D}
 @media (max-width:600px){.vx-card{grid-template-columns:96px 1fr;gap:10px}.vx-num,.vx-card>.vx-len{display:none}}`;
   const tag=k=>/^\d-\d-/.test(k)?k.slice(0,3).replace("-","."):/guided$/.test(k)?"Project":"Start";
   const hue=t=>/^Excel/.test(t)?"#17653A":/^Data/.test(t)?"#1F4E9E":/^Internet/.test(t)?"#8A2E5C":/^AI/.test(t)?"#5B3F9E":"#31497E";

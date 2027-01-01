@@ -31,7 +31,7 @@
   {
    "id": "agents",
    "what": "AI agents and app builders: names, prices, and age limits",
-   "where_in_book": "Topic 7.4, Module 7 independent project",
+   "where_in_book": "Topic 7.4, AI 7 independent project",
    "check_at": [
     "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
     "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
@@ -47,7 +47,7 @@
   {
    "id": "uconn-ai",
    "what": "AI tools UConn provides, and how student data is handled",
-   "where_in_book": "AI cheat sheet, Module 7 independent project",
+   "where_in_book": "AI cheat sheet, AI 7 independent project",
    "check_at": [
     "https://copilot.microsoft.com"
    ],
@@ -78,7 +78,7 @@
   {
    "id": "nist",
    "what": "Security and AI standards",
-   "where_in_book": "Topics 6.2, 6.4, 6.5, and 7.5, and the Module 6 and 7 cases",
+   "where_in_book": "Topics 6.2, 6.4, 6.5, and 7.5, and the Internet and Cybersecurity 6 and AI 7 cases",
    "check_at": [
     "https://www.nist.gov/cyberframework",
     "https://pages.nist.gov/800-63-4/",
@@ -91,7 +91,7 @@
   {
    "id": "aisec",
    "what": "AI in attacks and defense",
-   "where_in_book": "Topic 6.6, Module 6 projects",
+   "where_in_book": "Topic 6.6, Internet and Cybersecurity 6 projects",
    "check_at": [
     "https://cloud.google.com/blog/topics/threat-intelligence",
     "https://cyber.gc.ca/en/guidance/careful-adoption-agentic-ai",
@@ -135,7 +135,7 @@
   {
    "id": "tools",
    "what": "Teachable Machine, Kaggle photo sets, and DB Browser",
-   "where_in_book": "Module 4, 5, and 7 projects",
+   "where_in_book": "Databases 4, Databases 5, and AI 7 projects",
    "check_at": [
     "https://teachablemachine.withgoogle.com/",
     "https://sqlitebrowser.org/"
